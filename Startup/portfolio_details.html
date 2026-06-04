@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup - Portfolio Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Reset and Styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        body { 
+            color: #555; 
+            background-color: #fff; 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+        .container { 
+            max-width: 1140px; 
+            margin: 0 auto; 
+            padding: 0 15px; 
+        }
+
+        /* --- Animation Entry Classes --- */
+        .animate-fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .animate-fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .animate-fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .animate-scale-in {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .is-visible {
+            opacity: 1 !important;
+            transform: translate(0) scale(1) !important;
+        }
+
+        /* --- Header & Navbar --- */
+       
+/* Header */
+header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    padding: 20px 0;
+}
+
+.container{
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Navbar Layout */
+.nav-container{
+    display: flex;
+    align-items: center;
+}
+
+/* Logo */
+.logo-link{
+    margin-right: auto;
+}
+
+.logo-link img{
+    height: 40px;
+    display: block;
+}
+
+/* Menu */
+.nav-menu{
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li{
+    position: relative;
+    margin: 0 18px;
+}
+
+.nav-menu li a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active{
+    color: #615CFF;
+}
+
+/* Dropdown */
+.dropdown-menu{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
+}
+
+.dropdown-menu a{
+    display: block;
+    padding: 12px 20px;
+    color: #333 !important;
+}
+
+.dropdown:hover .dropdown-menu{
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Say Hello Button */
+.btn-hello{
+    margin-left: auto;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #615CFF;
+    transition: .3s;
+}
+
+.btn-hello:hover{
+    color: #615CFF;
+}
+/* =========================
+   DROPDOWN
+========================= */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: #fff;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: #222 !important;
+    font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+    color: #615CFF !important;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =========================
+   SAY HELLO BUTTON
+========================= */
+.btn-hello {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #615CFF;
+    transition: 0.3s;
+}
+
+.btn-hello:hover {
+    color: #615CFF;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+    .nav-menu {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+        .btn-say-hello {
+            border: 2px solid #635cff;
+            padding: 8px 20px;
+            border-radius: 4px;
+            color: #fff !important;
+            transition: 0.3s;
+        }
+        .btn-say-hello:hover {
+            background-color: #635cff;
+        }
+
+        /* --- Portfolio Details Hero Banner Area --- */
+        .portfolio-hero-area { 
+            background-color: #1a1a1a;
+            padding: 180px 0 100px 0; 
+            text-align: center; 
+            color: #fff; 
+        }
+        .portfolio-hero-area h1 { 
+            font-size: 52px; 
+            font-weight: 600; 
+            margin-bottom: 40px; 
+            letter-spacing: -1px;
+        }
+
+        /* --- Project Metadata Panel Layout --- */
+        .meta-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .meta-item h4 {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: capitalize;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+        .meta-item p {
+            font-size: 15px;
+            color: #fff;
+            font-weight: 500;
+        }
+        .meta-item .social-shares {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        .meta-item .social-shares a {
+            color: #fff;
+            font-size: 14px;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+        .meta-item .social-shares a:hover {
+            color: #635cff;
+        }
+        .btn-project-link {
+            background-color: #635cff;
+            color: #fff;
+            padding: 12px 35px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: 0 4px 15px rgba(99, 92, 255, 0.3);
+        }
+        .btn-project-link:hover {
+            background-color: #4b45d3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 92, 255, 0.4);
+        }
+
+        /* --- Full Width Showcase Banner Layout --- */
+       .showcase-banner-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin-top: -30px;
+    /* Removed align-items because it only works inside flex/grid containers */
+}
+
+.showcase-banner-container img {
+    width: 70%;
+    height: auto;
+    display: block;
+    margin: 0 auto; /* This line pushes the image directly to the center */
+}
+
+        /* --- Twin Content Columns Layout Block --- */
+        .content-columns-section {
+            padding: 80px 0 50px 0;
+            background-color: #fff;
+        }
+        .columns-wrapper {
+            display: flex;
+            gap: 50px;
+        }
+        .content-column {
+            flex: 1;
+            font-size: 15px;
+            color: #777;
+            line-height: 1.75;
+        }
+
+        /* --- Twin Image Secondary Row Block --- */
+        .twin-images-section {
+            padding: 30px 0 80px 0;
+            background-color: #fff;
+        }
+        .images-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .images-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            display: block;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+        }
+
+        /* --- Testimonial Section --- */
+        .testimonial-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                        url('images/banner (1).png') no-repeat center center/cover;
+            padding: 120px 0;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+        .testimonial-container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 70px;
+        }
+        .quote-icon {
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 25px;
+            display: block;
+        }
+        .testimonial-text {
+            font-size: 19px;
+            line-height: 1.85;
+            font-weight: 300;
+            color: #eee;
+            margin-bottom: 35px;
+        }
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        .client-info h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 3px;
+            letter-spacing: 0.5px;
+        }
+        .client-info p {
+            font-size: 13px;
+            color: #bbb;
+        }
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.25);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .arrow:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+        .arrow-left { left: 0; }
+        .arrow-right { right: 0; }
+
+        /* --- Contact Form Section --- */
+        .contact-section {
+            padding: 110px 0;
+            text-align: center;
+            background-color: #fff;
+        }
+        .contact-section h2 {
+            font-size: 38px;
+            color: #1f1f25;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .contact-section .contact-subtitle {
+            font-size: 15px;
+            color: #777;
+            max-width: 550px;
+            margin: 0 auto 50px auto;
+            line-height: 1.6;
+        }
+        .contact-form {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .form-row {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            flex: 1;
+        }
+        .form-control {
+            width: 100%;
+            padding: 16px 25px;
+            border: 1px solid #e5e5e5;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #fff;
+        }
+        .form-control:focus {
+            border-color: #635cff;
+            box-shadow: 0 5px 15px rgba(99, 92, 255, 0.05);
+        }
+        textarea.form-control {
+            border-radius: 22px;
+            resize: none;
+            height: 160px;
+        }
+        .btn-submit {
+            background-color: #635cff;
+            color: #fff;
+            border: none;
+            padding: 15px 50px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            margin-top: 15px;
+        }
+        .btn-submit:hover {
+            background-color: #4b45d3;
+            box-shadow: 0 10px 25px rgba(99, 92, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            background-color: #121215;
+            padding: 80px 0 50px 0;
+            color: #fff;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1f1f24;
+            padding-bottom: 50px;
+            margin-bottom: 40px;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .footer-logo i {
+            color: #635cff;
+            margin-right: 8px;
+        }
+        .footer-links {
+            display: flex;
+            list-style: none;
+        }
+        .footer-links li {
+            margin: 0 15px;
+        }
+        .footer-links li a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .footer-links li a:hover {
+            color: #fff;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #2a2a35;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .footer-socials a:hover {
+            background-color: #635cff;
+            border-color: #635cff;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: center;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+        }
+        .footer-bottom a {
+            color: #635cff;
+            text-decoration: none;
+        }
+
+        /* Responsive Configuration Grid Modifications */
+        @media (max-width: 991px) {
+            .columns-wrapper { flex-direction: column; gap: 30px; }
+            .footer-content { flex-direction: column; gap: 35px; text-align: center; }
+            .footer-links { justify-content: center; padding: 5px 0; }
+        }
+        @media (max-width: 768px) {
+            .portfolio-hero-area h1 { font-size: 38px; }
+            .meta-wrapper { flex-direction: column; align-items: flex-start; gap: 25px; }
+            .btn-project-link { width: 100%; text-align: center; }
+            .images-grid { grid-template-columns: 1fr; gap: 25px; }
+            .form-row { flex-direction: column; gap: 25px; margin-bottom: 0; }
+            .form-group { margin-bottom: 25px; }
+            .nav-menu { display: none; }
+            .testimonial-container { padding: 0 20px; }
+            .arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+    <div class="container nav-container">
+        <a href="index.html" class="logo-link">
+            <img src="images/logo.png" onerror="this.src='https://vectorlogo4u.com/wp-content/uploads/2020/10/startup-logo-vector.png';" alt="Startup Logo" />
+        </a>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="service.html" class="active">Services</a></li>
+            <li><a href="Portfolio.html">Portfolio</a></li>
+
+            <li class="dropdown">
+                <a href="#">Pages <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="dropdown-menu">
+                    <a href="portfolio_details.html">Portfolio details</a>
+                    <a href="about.html">About</a>
+                    <a href="elements.html">Elements</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">Blog <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="dropdown-menu">
+                    <a href="blog.html">Blog</a>
+                    <a href="single-blog.html">Single-blog</a>
+                </div>
+            </li>
+
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <a href="contact.html" class="btn-hello">Say Hello</a>
+    </div>
+</header>
+
+    <section class="portfolio-hero-area">
+        <div class="container">
+            <h1 class="animate-fade-up">Colorlib Mobile App</h1>
+            
+            <div class="meta-wrapper animate-fade-up">
+                <div class="meta-item">
+                    <h4>Client</h4>
+                    <p>Mesica Chouhan</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Category</h4>
+                    <p>Mobile App</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Project Date</h4>
+                    <p>Oct 12, 2019</p>
+                </div>
+                <div class="meta-item">
+                    <h4>Share Project</h4>
+                    <div class="social-shares">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <a href="#" class="btn-project-link">Project Link</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="showcase-banner-container animate-scale-in">
+        <img src="images/details_banner.png" alt="Colorlib Mobile App Fullscreen Mockup Showcase">
+    </div>
+
+    <section class="content-columns-section">
+        <div class="container">
+            <div class="columns-wrapper">
+                <div class="content-column animate-fade-left">
+                    <p>A wonderful serenity has taken to the possession of my entire soul network infrastructure, including consolidation of established network designed and created infrastructure. Voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+                </div>
+                <div class="content-column animate-fade-right">
+                    <p>A wonderful serenity has taken to the possession of my entire soul network infrastructure, including consolidation of established network designed and created infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="twin-images-section">
+        <div class="container">
+            <div class="images-grid">
+                <div class="animate-scale-in">
+                    <img src="images/12.png" alt="UX Wireframe Ideation Mapping Node Layout">
+                </div>
+                <div class="animate-scale-in">
+                    <img src="images/21.png" alt="Interface Vector Icons Grid Blueprint Display">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-section">
+        <div class="container testimonial-container animate-scale-in">
+            <button class="arrow arrow-left"><i class="fa-solid fa-chevron-left"></i></button>
+            
+            <span class="quote-icon"><i class="fa-solid fa-quote-right"></i></span>
+            <p class="testimonial-text">Donec imperdiet congue orci consequat mattis. Donec rutrum porttitor sollicitudin. Pellentesque id dolor tempor sapien feugiat ultrices nec sed neque. Fusce ac mattis nulla. Morbi eget ornare dui.</p>
+            
+            <div class="client-info">
+                <img src="images/thumb.png" alt="Robert Thomson" class="client-avatar">
+                <h4>Robert Thomson</h4>
+                <p>Business Owner</p>
+            </div>
+
+            <button class="arrow arrow-right"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="animate-fade-up">Get in Touch</h2>
+            <p class="contact-subtitle animate-fade-up">Tour function information without cross action media value quickly maximize timely deliverables.</p>
+            
+            <form class="contact-form animate-fade-up" action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Subject" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Message" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">
+                    <i class="fa-solid fa-chart-network"></i> Startup
+                </a>
+                <ul class="footer-links">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="pages.html">Pages</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="footer-socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright ©2026 All rights reserved | This template is made with <i class="fa-regular fa-heart" style="color: #635cff;"></i> by <a href="#">Colorlib</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animationElements = document.querySelectorAll(
+                '.animate-fade-up, .animate-fade-left, .animate-fade-right, .animate-scale-in'
+            );
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.12
+            };
+
+            const intersectionCallback = (entries, observer) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('is-visible');
+                        }, index * 60); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(intersectionCallback, observerOptions);
+            
+            animationElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

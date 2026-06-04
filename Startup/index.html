@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Colorlib - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { line-height: 1.6; color: #555; background-color: #fff; }
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 15px; }
+        
+        /* Fixed Header Layout */
+        header { 
+            position: absolute; 
+            width: 100%; 
+            top: 0; 
+            left: 0; 
+            z-index: 999; 
+            padding: 25px 0;
+            background: transparent;
+        }
+        
+        .nav-container { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+.logo-link img {
+    max-height: 40px;
+    display: block;
+}
+
+.nav-menu { 
+    display: flex; 
+    list-style: none; 
+    gap: 35px; 
+    align-items: center;
+    margin-left: auto; 
+    margin-right: 60px; 
+}
+
+/* 1. Dropdown ulla 'li' tag-gu mattum position relative kodukkirom, 
+   idhanal dropdown menu list pakkadile vilagaamal sariyaaga keele nirkum */
+.nav-menu li {
+    position: relative;
+}
+
+.nav-menu a { 
+    color: #fff; 
+    text-decoration: none; 
+    font-size: 14px; 
+    text-transform: capitalize; 
+    font-weight: 500; 
+    transition: 0.3s; 
+    display: inline-block;
+    padding: 10px 0; /* Mouse hover seiya siriya gap click flexibility */
+}
+
+.nav-menu a:hover, .nav-menu .active { 
+    color: #4d4dff; /* Hover aagum podhu blue color-il elegant-aga maarum */
+}
+
+/* --- Dropdown Menu Settings --- */
+
+/* 2. Sub-menu list-ai hidden panni exact-aa keele align seigiroam */
+.nav-menu .dropdown-menu {
+    position: absolute;
+    top: 100%; /* Parent element-ku crct-ah keele thonrum */
+    left: 0;
+    background-color: #1a1a1a; /* image_41211d.png matching premium dark background */
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.25);
+    padding: 12px 0;
+    margin-top: 5px;
+    border-radius: 4px;
+    
+    /* Animation Control Setup */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 999;
+}
+
+/* 3. Mouse-ai 'Pages' or 'Blog' mela kondu sendral, sub-menu smooth-aa slide aagi varum */
+.nav-menu .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* 4. Dropdown-kul irukkira sub-links galaana custom style settings */
+.nav-menu .dropdown-menu a {
+    color: rgba(255, 255, 255, 0.7) !important; /* Global white override */
+    padding: 10px 20px;
+    font-size: 14px;
+    text-transform: capitalize;
+    display: block;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+/* Dropdown sub-links hover aagum podhu background blue aagi siriadhaga text munnadi nagarum */
+.nav-menu .dropdown-menu a:hover {
+    color: #ffffff !important;
+    background-color: #4d4dff; /* Startup theme signature blue color */
+    padding-left: 25px; /* Elegant left-to-right sliding effect */
+}
+        
+        /* Dropdowns */
+        .dropdown { position: relative; }
+        .dropdown > a {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .dropdown-menu { 
+            position: absolute; 
+            background: #fff; 
+            min-width: 180px; 
+            top: 100%; 
+            left: 0; 
+            display: none; 
+            padding: 15px 0; 
+            border-radius: 4px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            margin-top: 10px;
+        }
+        .dropdown-menu a { 
+            color: #1f1f25; 
+            padding: 8px 20px; 
+            display: block; 
+            text-transform: capitalize; 
+            font-weight: 400; 
+        }
+        .dropdown-menu a:hover { color: #615dfa; background: #f8f9fa; }
+        .dropdown:hover .dropdown-menu { display: block; }
+        
+        .btn-hello { 
+            color: #fff !important; 
+            text-decoration: none; 
+            font-size: 15px; 
+            font-weight: 500; 
+            padding-bottom: 6px;
+            border-bottom: 2px solid #5044e4; 
+            transition: border-color 0.3s ease;
+        }
+        .btn-hello:hover { 
+            border-color: #fff;
+        }
+
+        /* Splash Hero */
+        .hero { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)), 
+                        url('images/banner.png') no-repeat center center/cover; 
+            display: flex; 
+            align-items: center; 
+            color: #fff; 
+        }
+        
+        .hero-content { 
+            max-width: 800px; 
+            padding-left: 30px;
+        }
+        
+        .hero-content h1 { 
+            font-size: 64px; 
+            font-weight: 400; 
+            line-height: 1.15; 
+            margin-bottom: 40px; 
+            letter-spacing: -1px;
+            color: #ffffff;
+        }
+        
+        .btn-works { 
+            display: inline-block; 
+            background: linear-gradient(90deg, #615dfa 0%, #7a56f6 100%); 
+            color: #fff; 
+            padding: 16px 42px; 
+            border-radius: 30px; 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 15px; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(97, 93, 250, 0.3);
+        }
+        
+        .btn-works:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(97, 93, 250, 0.5);
+        }
+
+        /* General Section Grid */
+        .section-padding { padding: 120px 0; }
+        .section-title { text-align: center; max-width: 650px; margin: 0 auto 80px; }
+        .section-title span { color: #615dfa; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 10px; }
+        .section-title h3 { font-size: 36px; color: #1f1f25; font-weight: 500; line-height: 1.4; }
+        
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { padding: 50px 30px; background: #fff; border: 1px solid #f0f0f0; border-radius: 5px; text-align: center; transition: 0.3s; }
+        .service-card:hover { border-color: transparent; box-shadow: 0 15px 40px rgba(0,0,0,0.05); transform: translateY(-5px); }
+        .icon-wrap { width: 80px; height: 80px; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center; background: #f5f6ff; border-radius: 50%; font-size: 32px; color: #615dfa; }
+        .service-card h3 { font-size: 22px; color: #1f1f25; margin-bottom: 15px; font-weight: 500; }
+
+        /* Enterprise About Layer */
+        .about-section { 
+            background: #1a1a1a; 
+            padding: 120px 0; 
+            overflow: hidden;
+        }
+
+        .about-wrap { 
+            display: flex; 
+            align-items: center; 
+            gap: 50px; 
+            flex-wrap: wrap; 
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .about-left { 
+            flex: 1.5; 
+            min-width: 320px; 
+            overflow: hidden; 
+        }
+
+        .about-right { 
+            flex: 1; 
+            min-width: 320px; 
+        }
+
+        .about-left img {
+            width: 100%; 
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .about-right .sub-title { 
+            color: #ffffff; 
+            font-size: 14px; 
+            font-weight: 600; 
+            letter-spacing: 1px; 
+            display: block;
+            opacity: 0.9;
+        }
+
+        .about-right h3 { 
+            font-size: 42px; 
+            color: #ffffff; 
+            margin: 20px 0; 
+            font-weight: 500; 
+        }
+
+        .about-right .desc-text { 
+            margin-bottom: 25px; 
+            font-size: 16px; 
+            color: #b3b3b3; 
+            line-height: 1.6;
+        }
+
+        .about-right .quote-text {
+            font-size: 16px;
+            color: #b3b3b3;
+            margin-bottom: 35px;
+            font-style: normal;
+        }
+
+        .btn-about { 
+            display: inline-block; 
+            background: #5d5bfa; 
+            color: #fff; 
+            padding: 14px 40px; 
+            border-radius: 25px; 
+            text-decoration: none; 
+            font-size: 15px; 
+            font-weight: 500; 
+            transition: all 0.3s ease; 
+        }
+
+        .btn-about:hover { 
+            background: #4846d1; 
+            transform: translateY(-2px); 
+            box-shadow: 0 5px 15px rgba(93, 91, 250, 0.4);
+        }
+
+        /* --- Portfolio Section Fixes & Hover Overlays --- */
+        .portfolio_image_area {
+            padding: 120px 0;
+            background: #ffffff;
+        }
+
+        .mb-90 {
+            margin-bottom: 70px;
+        }
+
+        .section_title h3 {
+            font-size: 40px;
+            font-weight: 600;
+            color: #1f1f25;
+            margin-bottom: 15px;
+        }
+
+        .section_title p {
+            font-size: 15px;
+            color: #7a7a7a;
+            line-height: 1.6;
+        }
+
+        .portfolio-grid .col-lg-8, 
+        .portfolio-grid .col-lg-4,
+        .portfolio-grid .col-md-6 {
+            margin-bottom: 30px; 
+        }
+
+        .single_Portfolio {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            cursor: pointer;
+        }
+
+        .portfolio_thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Hover-il Image zoom effect */
+        .single_Portfolio:hover .portfolio_thumb img {
+            transform: scale(1.06);
+        }
+
+        /* Portfolio Dark Curtain Curtain Overlay Custom code */
+        .portfolio_hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 37, 0.85); /* Premium semi-dark color */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            padding: 20px;
+        }
+
+        .single_Portfolio:hover .portfolio_hover {
+            opacity: 1;
+        }
+
+        .portfolio_hover .title span {
+            color: #615dfa;
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 8px;
+            transform: translateY(15px);
+            transition: 0.4s ease;
+        }
+
+        .portfolio_hover .title h3 {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transform: translateY(15px);
+            transition: 0.4s ease 0.05s;
+        }
+
+        .boxed-btn3 {
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 8px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+            transform: translateY(15px);
+            transition: 0.4s ease 0.1s;
+        }
+
+        .boxed-btn3:hover {
+            background: #615dfa;
+            border-color: #615dfa;
+            color: #fff;
+        }
+
+        /* Hover aagumpothu text elements mela ezhundhu varum logic */
+        .single_Portfolio:hover .portfolio_hover .title span,
+        .single_Portfolio:hover .portfolio_hover .title h3,
+        .single_Portfolio:hover .boxed-btn3 {
+            transform: translateY(0);
+        }
+
+        /* --- HOW WE WORK STYLE LAYOUTS --- */
+        .how_we_work_area {
+            background: #fafaff;
+            padding: 0;
+            overflow: hidden;
+        }
+        .work_info {
+            padding: 80px 60px;
+        }
+        .work_info h3 {
+            font-size: 40px;
+            font-weight: 600;
+            color: #1f1f25;
+            margin-bottom: 20px;
+        }
+        .work_info .mid_text {
+            font-size: 18px;
+            color: #1f1f25;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .work_info .last_p {
+            font-size: 15px;
+            color: #7a7a7a;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+        .play_btn {
+            margin-right: 20px;
+        }
+        .video_icon {
+            width: 60px;
+            height: 60px;
+            background: #615dfa;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 16px;
+            box-shadow: 0 8px 20px rgba(97, 93, 250, 0.3);
+            transition: 0.3s;
+        }
+        .video_icon:hover {
+            transform: scale(1.1);
+            background: #4846d1;
+        }
+        .video_watch span {
+            font-size: 15px;
+            font-weight: 500;
+            color: #1f1f25;
+        }
+        .work_thumb img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- TEAM WORKSPACE OVERLAYS --- */
+        .team_area {
+            padding: 120px 0;
+            background: #fff;
+        }
+        .single_team {
+            margin-bottom: 30px;
+        }
+        .team_thumb {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .team_thumb img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: 0.5s;
+        }
+        .team_hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(97, 93, 250, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .single_team:hover .team_hover {
+            opacity: 1;
+        }
+        .single_team:hover .team_thumb img {
+            transform: scale(1.05);
+        }
+        .hover_inner ul {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .hover_inner ul li a {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            color: #615dfa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .hover_inner ul li a:hover {
+            background: #1f1f25;
+            color: #fff;
+        }
+        .team_title h3 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #1f1f25;
+            margin-bottom: 5px;
+        }
+        .team_title p {
+            font-size: 14px;
+            color: #7a7a7a;
+            margin: 0;
+        }
+
+        
+
+        /* --- REVEAL SMOOTH CSS ANIMATIONS --- */
+        .animated-left {
+            animation: fadeInLeftUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .animated-right {
+            animation: fadeInRightUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.2s forwards;
+            opacity: 0;
+        }
+
+        .portfolio-fade-in {
+            animation: portfolioFadeUp 1s ease forwards;
+        }
+
+        .portfolio-item-1 { animation: portfolioFadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.1s forwards; opacity: 0; }
+        .portfolio-item-2 { animation: portfolioFadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.2s forwards; opacity: 0; }
+        .portfolio-item-3 { animation: portfolioFadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.3s forwards; opacity: 0; }
+        .portfolio-item-4 { animation: portfolioFadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards; opacity: 0; }
+        .portfolio-item-5 { animation: portfolioFadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.5s forwards; opacity: 0; }
+
+        @keyframes fadeInLeftUp {
+            0% { opacity: 0; transform: translate3d(-30px, 40px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        @keyframes fadeInRightUp {
+            0% { opacity: 0; transform: translate3d(30px, 40px, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        @keyframes portfolioFadeUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonial_area{
+    background: linear-gradient(
+        rgba(0,0,0,0.45),
+        rgba(0,0,0,0.45)
+    ),
+    url("images/banner (1).png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    padding: 120px 0;
+    position: relative;
+}
+
+.single_testmonial{
+    color: #fff;
+}
+
+.single_testmonial p{
+    font-size: 32px;
+    line-height: 1.6;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+.testmonial_author h3{
+    color: #fff;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.testmonial_author span{
+    color: #fff;
+    opacity: 0.9;
+}
+
+.testmonial_author .thumb img{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+        .nav_arrow {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .nav_arrow:hover {
+            background: #615dfa;
+            border-color: #615dfa;
+        }
+
+        /* --- 2. AREA GET IN TOUCH (image_5bf381.png) --- */
+        .get_in_tauch_area {
+            padding: 120px 0;
+            background: #fff;
+        }
+        .section_title h3 {
+            font-size: 42px;
+            font-weight: 500;
+            color: #1f1f25;
+            margin-bottom: 20px;
+        }
+        .section_title p {
+            font-size: 16px;
+            color: #7a8394;
+            line-height: 28px;
+            max-width: 530px;
+            margin: 0 auto;
+        }
+        .mb-90 {
+            margin-bottom: 70px;
+        }
+        .touch_form {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .single_input {
+            margin-bottom: 20px;
+        }
+        .single_input input, .single_input textarea {
+            width: 100%;
+            border: 1px solid #e8e8e8;
+            background: #fff;
+            padding: 16px 25px;
+            border-radius: 30px; /* Rounded pill style sesuai gambar 2 */
+            outline: none;
+            font-size: 14px;
+            color: #1f1f25;
+            transition: 0.3s;
+        }
+        .single_input textarea {
+            border-radius: 20px;
+            height: 160px;
+            resize: none;
+        }
+        .single_input input:focus, .single_input textarea:focus {
+            border-color: #615dfa;
+        }
+        .submit_btn {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .boxed-btn3 {
+            background: #615dfa;
+            color: #fff;
+            display: block;
+            width: 100%;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .boxed-btn3:hover {
+            background: #4e4ad2;
+            box-shadow: 0 8px 20px rgba(97,93,250,0.3);
+        }
+
+        /* --- 3. AREA FOOTER (image_5bf39e.jpg) --- */
+        /* =========================
+   FOOTER
+========================= */
+
+.footer{
+    background:#111;
+    padding-top:70px;
+}
+
+.footer-top{
+    padding-bottom:50px;
+}
+
+.footer-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+/* Logo */
+
+.footer-logo img{
+    max-width:170px;
+}
+
+/* Menu */
+
+.footer-menu ul{
+    display:flex;
+    list-style:none;
+    margin:0;
+    padding:0;
+    gap:40px;
+}
+
+.footer-menu ul li a{
+    color:#fff;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.footer-menu ul li a:hover{
+    color:#615CFF;
+}
+
+/* Social Icons */
+
+.social-links{
+    display:flex;
+    gap:15px;
+}
+
+.social-links a{
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.social-links a:hover{
+    background:#615CFF;
+    border-color:#615CFF;
+}
+
+/* Bottom */
+
+.footer-border{
+    border-top:1px solid rgba(255,255,255,.1);
+    margin-bottom:30px;
+}
+
+.footer-bottom{
+    padding-bottom:30px;
+}
+
+.copyright{
+    text-align:center;
+    color:#999;
+    font-size:15px;
+    margin:0;
+}
+
+.copyright i{
+    color:#615CFF;
+}
+
+.copyright a{
+    color:#615CFF;
+    text-decoration:none;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .footer-row{
+        flex-direction:column;
+        gap:30px;
+        text-align:center;
+    }
+
+    .footer-menu ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:20px;
+    }
+}
+        </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" onerror="this.src='https://vectorlogo4u.com/wp-content/uploads/2020/10/startup-logo-vector.png';" alt="Startup Logo" />
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="Portfolio.html">Portfolio</a></li>
+                <li class="dropdown">
+                    <a href="#">Pages <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="portfolio_details.html">Portfolio details</a>
+                        <a href="about.html">About</a>
+                        <a href="elements.html">Elements</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="#">Blog <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="blog.html">Blog</a>
+                        <a href="single-blog.html">Single-blog</a>
+                    </div>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <a href="contact.html" class="btn-hello">Say Hello</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Startup you can build a website online using the Bootstrap builder.</h1>
+                <a href="Portfolio.html" class="btn-works">Visit Our Works</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <span>Services</span>
+                <h3>With more than 20 years of experience we can deliver the best product design.</h3>
+            </div>
+            <div class="grid-3">
+                <div class="service-card">
+                    <div class="icon-wrap">
+                        <img src="images/1.svg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3159/3159311.png'" alt="Graphic Design" style="width:40px; height:auto;" />
+                    </div>
+                    <h3>Graphic design</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="icon-wrap">
+                        <img src="images/2.svg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/2210/2210153.png'" alt="Web Design" style="width:40px; height:auto;" />
+                    </div>
+                    <h3>Web design</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="icon-wrap">
+                        <img src="images/3.svg" onerror="this.src='https://cdn-icons-png.flaticon.com/512/5608/5608615.png'" alt="Mobile App" style="width:40px; height:auto;" />
+                    </div>
+                    <h3>Mobile app</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-wrap">
+            <div class="about-left animated-left">
+                <img src="images/about.png" onerror="this.src='https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80'" alt="Team Workspace Setup">
+            </div>
+            
+            <div class="about-right animated-right">
+                <span class="sub-title">About Us</span>
+                <h3>Empowering individuals</h3>
+                <p class="desc-text">Efficiently unleash cross-media tour function information without cross action media value. Quickly maximize timely deliverables for real-time schemas.</p>
+                <p class="quote-text">"Function information without cross action media value."</p>
+                <a href="about.html" class="btn-about">About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="portfolio_image_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section_title text-center mb-90 portfolio-fade-in">
+                        <h3>Featured Works</h3>
+                        <p>Tour function information without cross action media value quickly maximize timely deliverables.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row portfolio-grid">
+                <div class="col-lg-8 col-md-12">
+                    <div class="single_Portfolio portfolio-item-1">
+                        <div class="portfolio_thumb">
+                            <img src="images/1.png" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80'" alt="Featured Work 1" loading="lazy">
+                        </div>
+                        <div class="portfolio_hover">
+                            <div class="title">
+                                <span>App Design</span>
+                                <h3>Colorlib Mobile App</h3>
+                                <a class="boxed-btn3" href="portfolio_details.html">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_Portfolio portfolio-item-2">
+                        <div class="portfolio_thumb">
+                            <img src="images/2.png" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80'" alt="Featured Work 2" loading="lazy">
+                        </div>
+                        <div class="portfolio_hover">
+                            <div class="title">
+                                <span>App Design</span>
+                                <h3>Colorlib Mobile App</h3>
+                                <a class="boxed-btn3" href="portfolio_details.html">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_Portfolio portfolio-item-3">
+                        <div class="portfolio_thumb">
+                            <img src="images/3.png" onerror="this.src='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80'" alt="Featured Work 3" loading="lazy">
+                        </div>
+                        <div class="portfolio_hover">
+                            <div class="title">
+                                <span>App Design</span>
+                                <h3>Colorlib Mobile App</h3>
+                                <a class="boxed-btn3" href="portfolio_details.html">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_Portfolio portfolio-item-4">
+                        <div class="portfolio_thumb">
+                            <img src="images/4.png" onerror="this.src='https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=500&q=80'" alt="Featured Work 4" loading="lazy">
+                        </div>
+                        <div class="portfolio_hover">
+                            <div class="title">
+                                <span>App Design</span>
+                                <h3>Colorlib Mobile App</h3>
+                                <a class="boxed-btn3" href="portfolio_details.html">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="single_Portfolio portfolio-item-5">
+                        <div class="portfolio_thumb">
+                            <img src="images/5.png" onerror="this.src='https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=500&q=80'" alt="Featured Work 5" loading="lazy">
+                        </div>
+                        <div class="portfolio_hover">
+                            <div class="title">
+                                <span>App Design</span>
+                                <h3>Colorlib Mobile App</h3>
+                                <a class="boxed-btn3" href="portfolio_details.html">View</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         HOW WE WORK AREA (Updated with Images & Grid Splits)
+         ========================================== -->
+    <div class="how_we_work_area">
+        <div class="container-fluid p-0">
+            <div class="row g-0 align-items-center">
+                <!-- Left text content column -->
+                <div class="col-lg-5 col-md-12">
+                    <div class="work_info">
+                        <div class="section_title">
+                            <h3 class="wow fadeInUp" data-wow-duration="1s" data-wow-delay=".3s">How we work</h3>
+                            <p class="mid_text wow fadeInUp" data-wow-duration="1s" data-wow-delay=".4s">“Function information without cross action media value.</p>
+                            <p class="last_p wow fadeInUp" data-wow-duration="1s" data-wow-delay=".5s">Efficiently unleash cross-media tour function information without cross action media value. Quickly maximize timely deliverables for real-time schemas.</p>
+                        </div>
+                        <div class="video_watch d-flex align-items-center wow fadeInUp" data-wow-duration="1s" data-wow-delay=".6s">
+                            <div class="play_btn">
+                                <a href="https://www.youtube.com/watch?v=D7tF-cY2M9o" class="video_icon popup-video">
+                                    <i class="fa fa-play"></i>
+                                </a>
+                            </div>
+                            <span>Watch Video</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Right rich display image banner column -->
+                <div class="col-lg-7 col-md-12">
+                    <div class="work_thumb wow fadeInRight" data-wow-duration="1.2s" data-wow-delay=".4s">
+                        <!-- image_5c6b24.png optimized path layout -->
+                        <img src="images/work.png" onerror="this.src='https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=800&q=80';" alt="VR Workspace interaction">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TEAM MEMBER AREA (With modern hover overlays)
+         ========================================== -->
+    <div class="team_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section_title text-center mb-90">
+                        <h3 class="wow fadeInUp" data-wow-duration="1s" data-wow-delay=".3s">Our Creative Team</h3>
+                        <p class="wow fadeInUp" data-wow-duration="1s" data-wow-delay=".5s">Tour function information without cross action media value quickly maximize timely deliverables.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <!-- Member 1 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="single_team wow fadeInUp" data-wow-duration="1s" data-wow-delay=".2s">
+                        <div class="team_thumb">
+                            <img src="images/1(1).png" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';" alt="Brandon Yeald" loading="lazy" decoding="async">
+                            <div class="team_hover">
+                                <div class="hover_inner text-center">
+                                    <ul>
+                                        <li><a href="#"> <i class="fab fa-facebook-f"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-twitter"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-instagram"></i> </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team_title text-center">
+                            <h3>Brandon Yeald</h3>
+                            <p>Founder & CEO</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Member 2 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="single_team wow fadeInUp" data-wow-duration="1s" data-wow-delay=".4s">
+                        <div class="team_thumb">
+                            <img src="images/2(1).png" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80';" alt="Calvin Anderson" loading="lazy" decoding="async">
+                            <div class="team_hover">
+                                <div class="hover_inner text-center">
+                                    <ul>
+                                        <li><a href="#"> <i class="fab fa-facebook-f"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-linkedin-in"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-instagram"></i> </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team_title text-center">
+                            <h3>Calvin Anderson</h3>
+                            <p>Graphics Designer</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Member 3 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="single_team wow fadeInUp" data-wow-duration="1s" data-wow-delay=".6s">
+                        <div class="team_thumb">
+                            <img src="images/3(1).png" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80';" alt="Roman Solo" loading="lazy" decoding="async">
+                            <div class="team_hover">
+                                <div class="hover_inner text-center">
+                                    <ul>
+                                        <li><a href="#"> <i class="fab fa-facebook-f"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-linkedin-in"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-instagram"></i> </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team_title text-center">
+                            <h3>Roman Solo</h3>
+                            <p>Wordpress Developer</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Member 4 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="single_team wow fadeInUp" data-wow-duration="1s" data-wow-delay=".8s">
+                        <div class="team_thumb">
+                            <img src="images/4(1).png" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80';" alt="Yeald Kin" loading="lazy" decoding="async">
+                            <div class="team_hover">
+                                <div class="hover_inner text-center">
+                                    <ul>
+                                        <li><a href="#"> <i class="fab fa-facebook-f"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-linkedin-in"></i> </a></li>
+                                        <li><a href="#"> <i class="fab fa-instagram"></i> </a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team_title text-center">
+                            <h3>Yeald Kin</h3>
+                            <p>Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <div class="testimonial_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="testmonial_active owl-carousel">
+
+                    <!-- Slide 1 -->
+                    <div class="single_carousel">
+                        <div class="single_testmonial text-center">
+                            <div class="quote">
+                                <img src="images/quote.svg" alt="">
+                            </div>
+
+                            <p>
+                                Donec imperdiet congue orci consequat mattis. Donec rutrum porttitor
+                                sollicitudin. Pellentesque id dolor tempor sapien feugiat ultrices nec sed neque.
+                                Fusce ac mattis nulla. Morbi eget ornare dui.
+                            </p>
+
+                            <div class="testmonial_author">
+                                <div class="thumb">
+                                    <img src="images/thumb.png" alt="">
+                                </div>
+                                <h3>Robert Thomson</h3>
+                                <span>Business Owner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- ==================== GET IN TOUCH AREA ==================== -->
+    <div data-scroll-index="0" class="get_in_tauch_area">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="section_title text-center mb-90">
+                        <h3>Get in Touch</h3>
+                        <p>Tour function information without cross action media value quickly maximize timely deliverables.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="touch_form">
+                        <form action="#" onsubmit="event.preventDefault(); alert('Message Sent!');">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="single_input">
+                                        <input type="text" placeholder="Your Name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="single_input">
+                                        <input type="email" placeholder="Email" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="single_input">
+                                        <input type="text" placeholder="Subject" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="single_input">
+                                       <textarea placeholder="Message" rows="10" required></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12">
+                                    <div class="submit_btn">
+                                        <button class="boxed-btn3" type="submit">Send Message</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER START ==================== -->
+    <footer class="footer">
+    <div class="footer-top">
+        <div class="container footer-row">
+
+            <!-- Logo -->
+            <div class="footer-logo">
+                <a href="index.html">
+                    <img src="images/logo.png" alt="Startup Logo">
+                </a>
+            </div>
+
+            <!-- Menu -->
+            <div class="footer-menu">
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="pages.html">Pages</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-border"></div>
+
+            <p class="copyright">
+                Copyright ©2026 All rights reserved |
+                This template is made with
+                <i class="fa fa-heart"></i>
+                by <a href="#">Colorlib</a>
+            </p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

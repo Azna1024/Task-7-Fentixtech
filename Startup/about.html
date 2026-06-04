@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup - About Us</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #635bff;
+            --dark-bg: #1a1a1a;
+            --text-muted: #6c757d;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Customization */
+        .navbar {
+            padding: 1.5rem 2rem;
+            position: absolute;
+            width: 100%;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .navbar-brand i {
+            color: var(--primary-color);
+            transform: rotate(-15deg);
+        }
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #d1d0ff !important;
+        }
+        .btn-say-hello {
+            color: #ffffff;
+            border-bottom: 2px solid var(--primary-color);
+            border-radius: 0;
+            padding: 0.25rem 0;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('images/banner2.png') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 900px;
+        }
+        .btn-custom-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .btn-custom-primary:hover {
+            background-color: #4e44e6;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(99, 91, 255, 0.3);
+            color: white;
+        }
+
+        /* Mission Section */
+        .mission-section {
+            padding: 100px 0;
+        }
+        .mission-title {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Empowering Individuals Section */
+        .empower-section {
+            background-color: var(--dark-bg);
+            color: white;
+        }
+        .empower-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 500px;
+        }
+
+        /* How We Work Section */
+        .work-section {
+            padding: 100px 0;
+        }
+        .work-img {
+            border-top-left-radius: 20px;
+            border-bottom-left-radius: 20px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .play-btn:hover {
+            transform: scale(1.1);
+            color: white;
+            box-shadow: 0 0 20px rgba(99, 91, 255, 0.5);
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 100px 0;
+            background-color: #fafafa;
+        }
+        .team-card {
+            text-align: center;
+            border: none;
+            background: transparent;
+            margin-bottom: 30px;
+        }
+        .team-card img {
+            width: 100%;
+            border-radius: 0;
+            filter: grayscale(10%) contrast(95%);
+            transition: all 0.4s ease;
+        }
+        .team-card:hover img {
+            filter: grayscale(0%);
+        }
+        .team-card h5 {
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 5px;
+        }
+
+        /* Testimonials Section */
+        .testimonial-section {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/banner (1).png') no-repeat center center/cover;
+            padding: 120px 0;
+            color: white;
+        }
+        .quote-icon {
+            font-size: 3rem;
+            color: white;
+            opacity: 0.8;
+        }
+        .avatar-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+        }
+        .form-control {
+            border-radius: 30px;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid #dee2e6;
+            margin-bottom: 1.5rem;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(99, 91, 255, 0.15);
+        }
+        textarea.form-control {
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        footer .nav-link {
+            padding: 0;
+            font-weight: 500;
+        }
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-md-5">
+             <a href="index.html" class="logo-link">
+                <img src="images/logo.png" onerror="this.src='https://vectorlogo4u.com/wp-content/uploads/2020/10/startup-logo-vector.png';" alt="Startup Logo" />
+            </a>
+            <button class="navbar-toggler" type="text/gradient" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+    <ul class="navbar-nav align-items-center">
+        <!-- 1. Home -->
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        
+        <!-- 2. Services -->
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        
+        <!-- 3. Portfolio (P periya eluthil ulla file name matching: Portfolio.html) -->
+        <li class="nav-item"><a class="nav-link" href="Portfolio.html">Portfolio</a></li>
+        
+        <!-- 4. Pages Dropdown (Ingu href="#" endru maatra vendum, appodhu thaan dropdown matume velaiseiyum) -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="portfolio_details.html">Portfolio details</a></li>
+                <li><a class="dropdown-item" href="about.html">About</a></li>
+                <li><a class="dropdown-item" href="elements.html">Elements</a></li>
+            </ul>
+        </li>
+        
+        <!-- 5. Blog Dropdown -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Blog</a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+                <li><a class="dropdown-item" href="single-blog.html">Single-blog</a></li>
+            </ul>
+        </li>
+        
+        <!-- 6. Contact (Inge href="#"-ku badhilaaga contact.html endru maatriyullem) -->
+        <li class="nav-item"><a class="nav-link me-4" href="contact.html">Contact</a></li>
+        
+        <!-- 7. Say Hello Button -->
+        <li class="nav-item"><a class="btn btn-say-hello" href="contact.html">Say Hello</a></li>
+    </ul>
+</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="container px-md-5">
+            <h1 class="hero-title mb-4" data-aos="fade-up" data-aos-duration="1000">
+                We are a creative agency that focus on one-to-one customer service with robust ideas.
+            </h1>
+            <button class="btn btn-custom-primary mt-3" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+                Visit Our Works
+            </button>
+        </div>
+    </header>
+
+    <!-- Our Mission Section -->
+    <section class="mission-section">
+        <div class="container px-md-5">
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-right" data-aos-duration="1000">
+                    <h3 class="mission-title mb-4">Our Mission</h3>
+                </div>
+                <div class="col-md-8" data-aos="fade-left" data-aos-duration="1000">
+                    <p class="lead text-secondary mb-4" style="font-size: 1.1rem; line-height: 1.8;">
+                        Dramatically maintain clicks-and-mortar solutions without functional solutions. Completely synergize resource sucking relationships via premier niche markets.
+                    </p>
+                    <p class="text-secondary mb-4" style="line-height: 1.8;">
+                        Professionally cultivate one-to-one Dynamically innovate resource-leveling customer service for state of the art customer service. Objectively innovate empowered manufactured products whereas parallel platforms service with robust ideas.
+                    </p>
+                    <p class="text-secondary" style="line-height: 1.8;">
+                        Efficiently unleash cross-media information without cross-media value. Quickly maximize timely deliverables for real-time schemas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empowering Individuals Section -->
+    <section class="empower-section container-fluid p-0">
+        <div class="row g-0">
+            <div class="col-md-6" data-aos="fade-right" data-aos-duration="1200">
+                <img src="images/about.png" alt="Developer Studio" class="empower-img">
+            </div>
+            <div class="col-md-6 d-flex align-items-center bg-dark" data-aos="fade-left" data-aos-duration="1200">
+                <div class="p-5 p-md-5 max-w-xl mx-auto" style="max-width: 600px;">
+                    <span class="text-uppercase tracking-wider small fw-bold text-secondary d-block mb-2">About Us</span>
+                    <h2 class="display-5 fw-bold mb-4">Empowering individuals</h2>
+                    <p class="text-secondary mb-4" style="line-height: 1.8;">
+                        Efficiently unleash cross-media tour function information without cross action media value. Quickly maximize timely deliverables for real-time schemas.
+                    </p>
+                    <p class="blockquote text-secondary fs-6 border-start border-primary ps-3 mb-4">
+                        "Function information without cross action media value."
+                    </p>
+                    <button class="btn btn-custom-primary mt-2">About Us</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work Section -->
+    <section class="work-section container-fluid p-0 overflow-hidden">
+        <div class="row g-0 align-items-center">
+            <div class="col-md-5 order-2 order-md-1" data-aos="fade-right" data-aos-duration="1200">
+                <div class="p-5 p-md-5 float-md-end" style="max-width: 550px;">
+                    <h2 class="display-5 fw-bold mb-4">How we work</h2>
+                    <p class="blockquote text-secondary fs-6 mb-4 font-italic">
+                        "Function information without cross action media value."
+                    </p>
+                    <p class="text-secondary mb-5" style="line-height: 1.8;">
+                        Efficiently unleash cross-media tour function information without cross action media value. Quickly maximize timely deliverables for real-time schemas.
+                    </p>
+                    <div class="d-flex align-items-center">
+                        <a href="#" class="play-btn"><i class="fa-solid fa-play"></i></a>
+                        <span class="fw-bold text-dark">Watch Video</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7 order-1 order-md-2" data-aos="fade-left" data-aos-duration="1200">
+                <img src="images/work.png" alt="VR Experience" class="work-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative Team Section -->
+    <section class="team-section">
+        <div class="container text-center px-md-5">
+            <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Our Creative Team</h2>
+            <p class="text-secondary mx-auto mb-5" style="max-width: 600px;" data-aos="fade-up" data-aos-delay="100">
+                Tour function information without cross action media value quickly maximize timely deliverables.
+            </p>
+            
+            <div class="row mt-4">
+                <!-- Member 1 -->
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-card">
+                        <img src="images/1(1).png" alt="Brandon Yeald">
+                        <h5>Brandon Yeald</h5>
+                        <p class="text-muted small">Founder & CEO</p>
+                    </div>
+                </div>
+                <!-- Member 2 -->
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card">
+                        <img src="images/2(1).png" alt="Calvin Anderson">
+                        <h5>Calvin Anderson</h5>
+                        <p class="text-muted small">Graphics Designer</p>
+                    </div>
+                </div>
+                <!-- Member 3 -->
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-card">
+                        <img src="images/3(1).png" alt="Roman Solo">
+                        <h5>Roman Solo</h5>
+                        <p class="text-muted small">Wordpress Developer</p>
+                    </div>
+                </div>
+                <!-- Member 4 -->
+                <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="team-card">
+                        <img src="images/4(1).png" alt="Yeald Kin">
+                        <h5>Yeald Kin</h5>
+                        <p class="text-muted small">Software Engineer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section Component -->
+    <section class="testimonial-section text-center">
+        <!-- Bootstrap Carousel Container -->
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="zoom-in" data-aos-duration="1000">
+            <div class="carousel-inner container" style="max-width: 800px;">
+                <div class="carousel-item active">
+                    <i class="fa-solid fa-quote-left quote-icon mb-4"></i>
+                    <p class="fs-5 mb-4" style="line-height: 1.8; font-weight: 300;">
+                        Donec imperdiet congue orci consequat mattis. Donec rutrum porttitor sollicitudin. Pellentesque id dolor tempor sapien feugiat ultrices nec sed neque. Fusce ac mattis nulla. Morbi eget ornare dui.
+                    </p>
+                    <div class="d-flex align-items-center justify-content-center gap-3">
+                        <img src="images/thumb.png" alt="Robert Thomson" class="avatar-img">
+                        <div class="text-start">
+                            <h6 class="mb-0 fw-bold">Robert Thomson</h6>
+                            <span class="small text-white-50">Business Owner</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel Controls Buttons -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container px-md-5 text-center">
+            <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Get in Touch</h2>
+            <p class="text-secondary mx-auto mb-5" style="max-width: 600px;" data-aos="fade-up" data-aos-delay="100">
+                Tour function information without cross action media value quickly maximize timely deliverables.
+            </p>
+
+            <form class="mx-auto" style="max-width: 850px;" data-aos="fade-up" data-aos-delay="200">
+                <div class="row">
+                    <div class="col-md-6">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <input type="email" class="form-control" placeholder="Email" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <input type="text" class="form-control" placeholder="Subject" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <textarea class="form-control" rows="6" placeholder="Message" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-custom-primary w-100 py-3 mt-3">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container px-md-5">
+            <div class="row align-items-center pb-5 border-bottom border-secondary border-opacity-25">
+                <div class="col-md-3 mb-4 mb-md-0">
+                     <a href="index.html" class="logo-link">
+                <img src="images/logo.png" onerror="this.src='https://vectorlogo4u.com/wp-content/uploads/2020/10/startup-logo-vector.png';" alt="Startup Logo" />
+            </a>
+                </div>
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <ul class="nav justify-content-md-center gap-4">
+                        <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="service.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="portfolio.html">Portfolio</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="pages.html">Pages</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-md-end social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+                </div>
+            </div>
+            <div class="row pt-4">
+                <div class="col-12 text-center">
+                    <p class="small text-secondary mb-0">
+                        Copyright &copy;2026 All rights reserved | This template is made with <i class="fa-regular fa-heart text-primary"></i> by <a href="#" class="text-decoration-none text-primary">Colorlib</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animations on runtime
+        AOS.init({
+            once: true, // Animations execute only once while scrolling down
+            duration: 800, // Default animations length
+            easing: 'ease-out' // Smooth translation decay
+        });
+    </script>
+</body>
+</html>

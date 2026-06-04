@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup - Our Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Reset and Styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        body { 
+            color: #555; 
+            background-color: #fff; 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+        .container { 
+            max-width: 1140px; 
+            margin: 0 auto; 
+            padding: 0 15px; 
+        }
+
+        /* --- Animation Entry Base Classes --- */
+        .animate-fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .animate-fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .animate-fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .animate-scale-in {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .is-visible {
+            opacity: 1 !important;
+            transform: translate(0) scale(1) !important;
+        }
+
+        /* --- Header & Navbar --- */
+        /* =========================
+   HEADER
+========================= */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo-link img {
+    max-height: 40px;
+    display: block;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    position: relative;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+    color: #615CFF;
+}
+
+/* =========================
+   DROPDOWN
+========================= */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: #fff;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: #222 !important;
+    font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+    color: #615CFF !important;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =========================
+   SAY HELLO BUTTON
+========================= */
+.btn-hello {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #615CFF;
+    transition: 0.3s;
+}
+
+.btn-hello:hover {
+    color: #615CFF;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+    .nav-menu {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+        .btn-say-hello {
+            border: 2px solid #635cff;
+            padding: 8px 20px;
+            border-radius: 4px;
+            color: #fff !important;
+            transition: 0.3s;
+        }
+        .btn-say-hello:hover {
+            background-color: #635cff;
+        }
+
+        /* --- Banner Area --- */
+        .breadcrumb-area { 
+            background: linear-gradient(rgba(4, 9, 30, 0.6), rgba(4, 9, 30, 0.6)), 
+                        url('images/bradcam.png') no-repeat center center/cover; 
+            padding: 220px 0 140px 0; 
+            text-align: center; 
+            color: #fff; 
+        }
+        .breadcrumb-area h1 { 
+            font-size: 56px; 
+            font-weight: 600; 
+            margin-bottom: 10px; 
+            letter-spacing: -1px;
+        }
+
+        /* --- Intro Section --- */
+        .intro-section {
+            text-align: center;
+            padding: 100px 0 40px 0;
+        }
+        .intro-section .subtitle {
+            color: #635cff;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+            letter-spacing: 1px;
+        }
+        .intro-section h2 {
+            font-size: 36px;
+            color: #1f1f25;
+            font-weight: 500;
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.45;
+        }
+
+        /* --- Service Cards Grid --- */
+        .service-grid-page { 
+            padding: 40px 0 100px 0; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 30px; 
+        }
+        .srv-box { 
+            padding: 60px 45px; 
+            border: 1px solid #f3f3f3; 
+            border-radius: 6px; 
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s; 
+            text-align: center; 
+            background: #fff;
+        }
+        .srv-box:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04); 
+            border-color: rgba(99, 92, 255, 0.15);
+        }
+        .srv-box img { 
+            width: 60px; 
+            height: 60px; 
+            margin-bottom: 30px; 
+            display: inline-block; 
+            object-fit: contain;
+        }
+        .srv-box h3 { 
+            font-size: 22px; 
+            color: #1f1f25; 
+            margin-bottom: 15px; 
+            font-weight: 500; 
+        }
+        .srv-box p { 
+            font-size: 15px; 
+            color: #777; 
+            line-height: 1.7;
+        }
+
+        /* --- How We Work Section --- */
+        .how-we-work {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+        .work-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .work-content {
+            flex: 1;
+        }
+        .work-content h2 {
+            font-size: 36px;
+            color: #1f1f25;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        .work-content .quote {
+            font-size: 16px;
+            color: #222;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            border-left: 3px solid #635cff;
+            padding-left: 15px;
+        }
+        .work-content p {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #1f1f25;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        .video-btn .play-icon {
+            width: 50px;
+            height: 50px;
+            background: #635cff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            margin-right: 15px;
+            font-size: 14px;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(99, 92, 255, 0.3);
+        }
+        .video-btn:hover {
+            color: #635cff;
+        }
+        .video-btn:hover .play-icon {
+            transform: scale(1.1);
+            background: #4b45d3;
+            box-shadow: 0 6px 20px rgba(99, 92, 255, 0.4);
+        }
+        .work-image {
+            flex: 1.2;
+        }
+        .work-image img {
+            width: 100%;
+            border-radius: 8px;
+            display: block;
+            object-fit: cover;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+        }
+
+        /* --- Testimonial Section --- */
+        .testimonial-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                        url('images/banner (1).png') no-repeat center center/cover;
+            padding: 120px 0;
+            color: #fff;
+            text-align: center;
+            position: relative;
+        }
+        .testimonial-container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            padding: 0 70px;
+        }
+        .quote-icon {
+            font-size: 40px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 25px;
+            display: block;
+        }
+        .testimonial-text {
+            font-size: 19px;
+            line-height: 1.85;
+            font-weight: 300;
+            color: #eee;
+            margin-bottom: 35px;
+        }
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        .client-info h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 3px;
+            letter-spacing: 0.5px;
+        }
+        .client-info p {
+            font-size: 13px;
+            color: #bbb;
+        }
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.25);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .arrow:hover {
+            border-color: #fff;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+        }
+        .arrow-left { left: 0; }
+        .arrow-right { right: 0; }
+
+        /* --- Contact Form Section --- */
+        .contact-section {
+            padding: 110px 0;
+            text-align: center;
+            background-color: #fff;
+        }
+        .contact-section h2 {
+            font-size: 38px;
+            color: #1f1f25;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .contact-section .contact-subtitle {
+            font-size: 15px;
+            color: #777;
+            max-width: 550px;
+            margin: 0 auto 50px auto;
+            line-height: 1.6;
+        }
+        .contact-form {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        .form-row {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            flex: 1;
+        }
+        .form-control {
+            width: 100%;
+            padding: 16px 25px;
+            border: 1px solid #e5e5e5;
+            border-radius: 30px;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #fff;
+        }
+        .form-control:focus {
+            border-color: #635cff;
+            box-shadow: 0 5px 15px rgba(99, 92, 255, 0.05);
+        }
+        textarea.form-control {
+            border-radius: 22px;
+            resize: none;
+            height: 160px;
+        }
+        .btn-submit {
+            background-color: #635cff;
+            color: #fff;
+            border: none;
+            padding: 15px 50px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+            margin-top: 15px;
+        }
+        .btn-submit:hover {
+            background-color: #4b45d3;
+            box-shadow: 0 10px 25px rgba(99, 92, 255, 0.25);
+            transform: translateY(-1px);
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            background-color: #121215;
+            padding: 80px 0 50px 0;
+            color: #fff;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1f1f24;
+            padding-bottom: 50px;
+            margin-bottom: 40px;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+        }
+        .footer-logo img {
+            height: 24px;
+            width: auto;
+            object-fit: contain;
+        }
+        .footer-links {
+            display: flex;
+            list-style: none;
+        }
+        .footer-links li {
+            margin: 0 15px;
+        }
+        .footer-links li a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .footer-links li a:hover {
+            color: #fff;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #2a2a35;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .footer-socials a:hover {
+            background-color: #635cff;
+            border-color: #635cff;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: center;
+            font-size: 13px;
+            color: #666;
+            text-align: center;
+        }
+        .footer-bottom a {
+            color: #635cff;
+            text-decoration: none;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 991px) {
+            .work-wrapper { flex-direction: column; gap: 45px; }
+            .work-content, .work-image { width: 100%; flex: none; }
+            .footer-content { flex-direction: column; gap: 35px; text-align: center; }
+            .footer-links { justify-content: center; padding: 5px 0; }
+        }
+        @media (max-width: 768px) {
+            .breadcrumb-area h1 { font-size: 40px; }
+            .intro-section h2 { font-size: 28px; }
+            .form-row { flex-direction: column; gap: 25px; margin-bottom: 0; }
+            .form-group { margin-bottom: 25px; }
+            .nav-menu { display: none; }
+            .testimonial-container { padding: 0 20px; }
+            .arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Section -->
+   <header>
+    <div class="container nav-container">
+        <a href="index.html" class="logo-link">
+            <img src="images/logo.png" onerror="this.src='https://vectorlogo4u.com/wp-content/uploads/2020/10/startup-logo-vector.png';" alt="Startup Logo" />
+        </a>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="service.html" class="active">Services</a></li>
+            <li><a href="Portfolio.html">Portfolio</a></li>
+
+            <li class="dropdown">
+                <a href="#">Pages <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="dropdown-menu">
+                    <a href="portfolio_details.html">Portfolio details</a>
+                    <a href="about.html">About</a>
+                    <a href="elements.html">Elements</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">Blog <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="dropdown-menu">
+                    <a href="blog.html">Blog</a>
+                    <a href="single-blog.html">Single-blog</a>
+                </div>
+            </li>
+
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <a href="contact.html" class="btn-hello">Say Hello</a>
+    </div>
+</header>
+
+    <!-- Page Title / Hero Banner Section -->
+    <div class="breadcrumb-area">
+        <div class="container">
+            <h1 class="animate-fade-up">Our Services</h1>
+        </div>
+    </div>
+
+    <!-- Section Heading Block -->
+    <div class="intro-section">
+        <div class="container">
+            <span class="subtitle animate-fade-up">Services</span>
+            <h2 class="animate-fade-up">With more than 20 years of experience we can deliver the best product design.</h2>
+        </div>
+    </div>
+
+    <!-- Core Grid System Grid Structure -->
+    <div class="container">
+        <div class="service-grid-page">
+            
+            <div class="srv-box animate-scale-in">
+                <img src="images/1.svg" alt="Graphic Design Icon" />
+                <h3>Graphic design</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+            </div>
+            
+            <div class="srv-box animate-scale-in">
+                <img src="images/2.svg" alt="Web Design Icon" />
+                <h3>Web design</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+            </div>
+            
+            <div class="srv-box animate-scale-in">
+                <img src="images/3.svg" alt="Mobile App Icon" />
+                <h3>Mobile app</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Video Explainer Feature Section Layout -->
+    <section class="how-we-work">
+        <div class="container">
+            <div class="work-wrapper">
+                <div class="work-content animate-fade-left">
+                    <h2>How we work</h2>
+                    <p class="quote">"Function information without cross action media value."</p>
+                    <p>Efficiently unleash cross-media tour function information without cross action media value. Quickly maximize timely deliverables for real-time schemas.</p>
+                    <a href="#" class="video-btn">
+                        <span class="play-icon"><i class="fa-solid fa-play"></i></span>
+                        Watch Video
+                    </a>
+                </div>
+                <div class="work-image animate-fade-right">
+                    <img src="images/work.png" alt="How we work VR headset user interface">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonial Segment -->
+    <section class="testimonial-section">
+        <div class="container testimonial-container animate-scale-in">
+            <button class="arrow arrow-left"><i class="fa-solid fa-chevron-left"></i></button>
+            
+            <span class="quote-icon"><i class="fa-solid fa-quote-right"></i></span>
+            <p class="testimonial-text">Donec imperdiet congue orci consequat mattis. Donec rutrum porttitor sollicitudin. Pellentesque id dolor tempor sapien feugiat ultrices nec sed neque. Fusce ac mattis nulla. Morbi eget ornare dui.</p>
+            
+            <div class="client-info">
+                <img src="images/thumb.png" alt="Robert Thomson" class="client-avatar">
+                <h4>Robert Thomson</h4>
+                <p>Business Owner</p>
+            </div>
+
+            <button class="arrow arrow-right"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <!-- Get In Touch Interactive Interface Block -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="animate-fade-up">Get in Touch</h2>
+            <p class="contact-subtitle animate-fade-up">Tour function information without cross action media value quickly maximize timely deliverables.</p>
+            
+            <form class="contact-form animate-fade-up" action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-control" placeholder="Email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" class="form-control" placeholder="Subject" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <textarea class="form-control" placeholder="Message" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Brand Identity Global Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">
+                    <img src="images/logo.png" alt="Startup Logo Block">
+                </a>
+                <ul class="footer-links">
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="pages.html">Pages</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="footer-socials">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright ©2026 All rights reserved | This template is made with <i class="fa-regular fa-heart" style="color: #635cff;"></i> by <a href="#">Colorlib</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Animation Trigger Pipeline Module -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animationElements = document.querySelectorAll(
+                '.animate-fade-up, .animate-fade-left, .animate-fade-right, .animate-scale-in'
+            );
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const intersectionCallback = (entries, observer) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Implement subtle sequential staggering calculation mechanics
+                        setTimeout(() => {
+                            entry.target.classList.add('is-visible');
+                        }, index * 45); 
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(intersectionCallback, observerOptions);
+            
+            animationElements.forEach(element => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Startup</title>
+    <!-- Font Awesome Icons link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Reset & Fonts */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Global Entry Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 1. Header & Navbar Section (image_413445.png layout) */
+       /* =========================
+   HEADER
+========================= */
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo-link img {
+    max-height: 40px;
+    display: block;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    position: relative;
+}
+
+.nav-menu li a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+    color: #615CFF;
+}
+
+/* =========================
+   DROPDOWN
+========================= */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: #fff;
+    padding: 10px 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: #222 !important;
+    font-size: 14px;
+}
+
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+    color: #615CFF !important;
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* =========================
+   SAY HELLO BUTTON
+========================= */
+.btn-hello {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #615CFF;
+    transition: 0.3s;
+}
+
+.btn-hello:hover {
+    color: #615CFF;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 992px) {
+    .nav-menu {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+        .cta-btn {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            border-bottom: 2px solid #4d4dff;
+            padding-bottom: 4px;
+            transition: color 0.3s;
+        }
+
+        .cta-btn:hover {
+            color: #4d4dff;
+        }
+
+        /* Hero Banner Section */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/bradcam_3.png') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            padding-left: 8%;
+        }
+
+        .hero-section h1 {
+            color: #fff;
+            font-size: 50px;
+            font-weight: 500;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* 2. Main Contact Form & Sidebar (image_41349a.jpg layout) */
+        .contact-container {
+            max-width: 1200px;
+            margin: 80px auto 120px auto;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .contact-container h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+        }
+
+        /* Form Layout */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form textarea {
+            width: 100%;
+            height: 180px;
+            border: 1px solid #f0f0f0;
+            padding: 15px;
+            font-size: 14px;
+            color: #222;
+            resize: none;
+            margin-bottom: 20px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form textarea:focus,
+        .contact-form input:focus {
+            border-color: #4d4dff;
+        }
+
+        .contact-form textarea::placeholder,
+        .contact-form input::placeholder {
+            color: #999;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"] {
+            width: 100%;
+            border: 1px solid #f0f0f0;
+            padding: 15px;
+            font-size: 14px;
+            color: #222;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .subject-input {
+            margin-bottom: 30px;
+        }
+
+        .submit-btn {
+            background-color: transparent;
+            color: #4d4dff;
+            border: 1px solid #4d4dff;
+            padding: 16px 42px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            width: fit-content;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #4d4dff;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(77, 77, 255, 0.2);
+        }
+
+        /* Info Sidebar Layout */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            padding-top: 5px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .info-item .icon-box {
+            font-size: 22px;
+            color: #777;
+            margin-top: 2px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .info-text h3 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #2a2a2a;
+            margin-bottom: 4px;
+        }
+
+        .info-text p {
+            font-size: 14px;
+            color: #999;
+            line-height: 1.5;
+        }
+
+        /* 3. Modern Dark Minimal Footer (Exact replica of image_41211d.png) */
+        .custom-dark-footer {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 60px 0 30px 0;
+        }
+
+        .footer-top-row {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            color: #fff;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .footer-brand i {
+            margin-right: 12px;
+            color: #5050ff;
+            font-size: 28px;
+        }
+
+        .footer-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .footer-menu a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-menu a:hover {
+            color: #5050ff;
+            transform: translateY(-2px);
+        }
+
+        /* Circular Social Icons with Hover Wave Effect */
+        .footer-social-icons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social-icons a {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .footer-social-icons a:hover {
+            background-color: #5050ff;
+            border-color: #5050ff;
+            color: #fff;
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(80, 80, 255, 0.4);
+        }
+
+        /* Divider & Bottom area */
+        .footer-divider {
+            max-width: 1120px;
+            margin: 40px auto 25px auto;
+            border: 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .footer-copyright {
+            text-align: center;
+            font-size: 14px;
+            color: #999999;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-copyright a {
+            color: #5050ff;
+            text-decoration: none;
+            transition: text-decoration 0.3s;
+        }
+
+        .footer-copyright a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 991px) {
+            .footer-top-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            .footer-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+                position: relative;
+                background-color: #111;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-section h1 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navbar Section -->
+    <header>
+    <div class="container nav-container">
+        <a href="index.html" class="logo-link">
+            <img src="images/logo.png" onerror="this.src='https://vectorlogo4u.com/wp-content/uploads/2020/10/startup-logo-vector.png';" alt="Startup Logo" />
+        </a>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="service.html" class="active">Services</a></li>
+            <li><a href="Portfolio.html">Portfolio</a></li>
+
+            <li class="dropdown">
+                <a href="#">Pages <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="dropdown-menu">
+                    <a href="portfolio_details.html">Portfolio details</a>
+                    <a href="about.html">About</a>
+                    <a href="elements.html">Elements</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="#">Blog <i class="fa-solid fa-angle-down" style="font-size: 11px;"></i></a>
+                <div class="dropdown-menu">
+                    <a href="blog.html">Blog</a>
+                    <a href="single-blog.html">Single-blog</a>
+                </div>
+            </li>
+
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <a href="contact.html" class="btn-hello">Say Hello</a>
+    </div>
+</header>
+
+    <!-- Hero Banner Section -->
+    <section class="hero-section">
+        <h1>Contact Us</h1>
+    </section>
+
+    <!-- Main Content Section -->
+    <main class="contact-container">
+        <h2>Get in Touch</h2>
+        
+        <div class="contact-grid">
+            <!-- Left Side: Form Section -->
+            <form class="contact-form" action="#" method="POST">
+                <textarea placeholder="Enter Message" required></textarea>
+                
+                <div class="form-row">
+                    <input type="text" placeholder="Enter your name" required>
+                    <input type="email" placeholder="Enter email address" required>
+                </div>
+                
+                <input type="text" class="subject-input" placeholder="Enter Subject" required>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+
+            <!-- Right Side: Sidebar Info Section -->
+            <div class="contact-info">
+                <!-- Address Block -->
+                <div class="info-item">
+                    <div class="icon-box">
+                        <i class="fa-regular fa-house"></i>
+                    </div>
+                    <div class="info-text">
+                        <h3>Buttonwood, California.</h3>
+                        <p>Rosemead, CA 91770</p>
+                    </div>
+                </div>
+
+                <!-- Phone Block -->
+                <div class="info-item">
+                    <div class="icon-box">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <div class="info-text">
+                        <h3>00 (440) 9865 562</h3>
+                        <p>Mon to Fri 9am to 6pm</p>
+                    </div>
+                </div>
+
+                <!-- Email Block -->
+                <div class="info-item">
+                    <div class="icon-box">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <div class="info-text">
+                        <h3>support@colorlib.com</h3>
+                        <p>Send us your query anytime!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 3. Minimal Dark Footer (Exact Layout Match for image_41211d.png) -->
+    <footer class="custom-dark-footer">
+        <div class="footer-top-row">
+            <!-- Footer Logo -->
+           <a href="index.html" class="logo-link">
+                <img src="images/logo.png" onerror="this.src='https://vectorlogo4u.com/wp-content/uploads/2020/10/startup-logo-vector.png';" alt="Startup Logo" />
+            </a>
+
+            <!-- Footer Centered Navigation Links -->
+           <div class="footer-menu">
+    <a href="about.html">About</a>
+    <a href="service.html">Services</a>
+    <a href="Portfolio.html">Portfolio</a>
+    <a href="portfolio_details.html">Pages</a> <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+</div>
+
+            <!-- Footer Circular Social Icons with Zoom Animation -->
+            <div class="footer-social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+            </div>
+        </div>
+
+        <!-- Subtle Line Separator -->
+        <hr class="footer-divider">
+
+        <!-- Copyright Info Text -->
+        <div class="footer-copyright">
+            <p>Copyright &copy;2026 All rights reserved | This template is made with <i class="fa-regular fa-heart" style="color: #999;"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>

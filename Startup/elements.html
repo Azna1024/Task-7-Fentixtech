@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup - UI Elements</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #635bff;
+            --primary-orange: #ff5e14;
+            --success-teal: #3bc0d1;
+            --info-blue: #3296ff;
+            --warning-yellow: #f1e100;
+            --danger-red: #ef4444;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f9f9ff;
+            --border-color: #f1f1f6;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #777777;
+            background-color: #ffffff;
+            font-size: 14px;
+            line-height: 1.625em;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #222222;
+            font-weight: 600;
+        }
+
+        /* Navbar Layout styling */
+        .navbar {
+            padding: 1.5rem 2rem;
+            position: absolute;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffffff !important;
+        }
+        .navbar-brand i {
+            color: var(--primary-color);
+            transform: rotate(-15deg);
+        }
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #d1d0ff !important;
+        }
+        .btn-say-hello {
+            color: #ffffff;
+            border-bottom: 2px solid var(--primary-color);
+            border-radius: 0;
+            padding: 0.25rem 0;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-say-hello:hover {
+            color: var(--primary-color) !important;
+            border-color: #ffffff;
+        }
+
+        /* Elements Hero Banner Section styling */
+        .hero-banner {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/bradcam.png') no-repeat center center/cover;
+            height: 60vh;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-align: center;
+        }
+        .hero-banner h1 {
+            color: #ffffff;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Main Section wrapper */
+        .section-padding {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 35px;
+            color: #222222;
+        }
+
+        /* Generic inline helper classes matching text sample screenshot specs */
+        .txt-bold { font-weight: 700; color: var(--primary-orange); }
+        .txt-italic { font-style: italic; color: #555555; }
+        .txt-superscript { vertical-align: super; font-size: 75%; color: var(--primary-orange); }
+        .txt-subscript { vertical-align: sub; font-size: 75%; color: var(--primary-orange); }
+        .txt-strike { text-decoration: line-through; color: var(--primary-orange); }
+        .txt-underline { text-decoration: underline; color: var(--primary-orange); }
+
+        /* Sample Buttons Matrix Stylesheet mimicking screenshot exactly */
+        .btn-matrix {
+            display: grid;
+            grid-template-columns: repeat(8, minmax(80px, 1fr));
+            gap: 15px 10px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 992px) {
+            .btn-matrix { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 576px) {
+            .btn-matrix { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Custom Base Button Specs */
+        .ebtn {
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 0px;
+            font-weight: 400;
+            text-align: center;
+            display: inline-block;
+            width: 100%;
+            border: 1px solid transparent;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .ebtn:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+
+        /* Button Colors and Form Variants */
+        .ebtn.def { background-color: #f8f9fa; color: #222222; }
+        .ebtn.def:hover { background-color: #e2e6ea; }
+        .ebtn.prim { background-color: var(--primary-orange); color: #ffffff; }
+        .ebtn.prim:hover { background-color: #e04f0f; }
+        .ebtn.succ { background-color: var(--success-teal); color: #ffffff; }
+        .ebtn.succ:hover { background-color: #31a4b3; }
+        .ebtn.inf { background-color: var(--info-blue); color: #ffffff; }
+        .ebtn.inf:hover { background-color: #1e7fe6; }
+        .ebtn.warn { background-color: var(--warning-yellow); color: #222222; }
+        .ebtn.warn:hover { background-color: #d6c800; }
+        .ebtn.dang { background-color: var(--danger-red); color: #ffffff; }
+        .ebtn.dang:hover { background-color: #d93232; }
+        .ebtn.lnk { background: transparent; color: #222222; text-decoration: underline; border: none; }
+        .ebtn.lnk:hover { color: var(--primary-color); }
+        .ebtn.dis { background-color: #f8f9fa; color: #cccccc; cursor: not-allowed; pointer-events: none; }
+
+        /* Outline Button variants classes */
+        .ebtn.out { background-color: transparent; }
+        .ebtn.out.prim { border-color: var(--primary-orange); color: var(--primary-orange); }
+        .ebtn.out.prim:hover { background-color: var(--primary-orange); color: #ffffff; }
+        .ebtn.out.succ { border-color: var(--success-teal); color: var(--success-teal); }
+        .ebtn.out.succ:hover { background-color: var(--success-teal); color: #ffffff; }
+        .ebtn.out.inf { border-color: var(--info-blue); color: var(--info-blue); }
+        .ebtn.out.inf:hover { background-color: var(--info-blue); color: #ffffff; }
+        .ebtn.out.warn { border-color: var(--warning-yellow); color: #b5a900; }
+        .ebtn.out.warn:hover { background-color: var(--warning-yellow); color: #222222; }
+        .ebtn.out.dang { border-color: var(--danger-red); color: var(--danger-red); }
+        .ebtn.out.dang:hover { background-color: var(--danger-red); color: #ffffff; }
+
+        /* Radius Custom Modifiers classes matching rows */
+        .radius-sm { border-radius: 4px; }
+        .radius-md { border-radius: 12px; }
+        .radius-lg { border-radius: 25px; }
+
+        /* Sizing section horizontal configuration row */
+        .size-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .ebtn.xl { padding: 14px 32px; font-size: 16px; width: auto; }
+        .ebtn.lg { padding: 11px 24px; font-size: 14px; width: auto; }
+        .ebtn.md { padding: 8px 20px; font-size: 13px; width: auto; }
+        .ebtn.sm { padding: 5px 14px; font-size: 11px; width: auto; }
+
+        /* Left and Right aligned elements content formatting layout blocks */
+        .align-img {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .align-img:hover { transform: scale(1.03); }
+
+        /* Definition Grid & Box styling layout columns specs */
+        .def-box h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222222;
+            margin-bottom: 15px;
+        }
+
+        /* High precision matching Blockquote custom module border indicators */
+        .custom-blockquote {
+            background-color: #f9f9ff;
+            padding: 30px 40px;
+            border-left: 3px solid var(--primary-orange);
+            font-style: italic;
+            color: #555555;
+            margin: 40px 0;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* Table custom styling layout columns specs */
+        .custom-table {
+            background-color: var(--light-bg);
+            border-radius: 6px;
+            overflow: hidden;
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+        .custom-table th {
+            background-color: #f1f1f9;
+            color: #635bff;
+            font-weight: 500;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 16px 20px;
+            border: none;
+        }
+        .custom-table td {
+            padding: 15px 20px;
+            vertical-align: middle;
+            color: #555555;
+            font-size: 14px;
+            border-bottom: 1px solid #eef0f7;
+        }
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+        .flag-icon {
+            width: 32px;
+            height: auto;
+            margin-right: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            vertical-align: middle;
+        }
+        .progress-bar-custom {
+            height: 4px;
+            border-radius: 2px;
+            background-color: #e0e0e0;
+            position: relative;
+            display: inline-block;
+            width: 80%;
+            vertical-align: middle;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Image Gallery Masonry Grid modules styling */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            display: block;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .g-span-2 { grid-column: span 2; height: 160px; }
+        .g-span-3 { grid-column: span 3; height: 200px; }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .g-span-2, .g-span-3 { grid-column: span 2; height: 160px; }
+        }
+
+        /* Headers list components modules configuration styles */
+        .header-spec-list h1 { font-size: 36px; margin-bottom: 5px; color: #222222; }
+        .header-spec-list h2 { font-size: 30px; margin-bottom: 5px; color: #444444; }
+        .header-spec-list h3 { font-size: 24px; margin-bottom: 5px; color: #666666; }
+        .header-spec-list h4 { font-size: 18px; margin-bottom: 5px; color: #888888; }
+        .header-spec-list h5 { font-size: 16px; margin-bottom: 5px; color: #a0a0a0; }
+        .header-spec-list h6 { font-size: 14px; margin-bottom: 5px; color: #bcbcbc; }
+
+        /* Unordered & Ordered list visual markers */
+        .custom-ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .custom-ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+        .custom-ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 7px;
+            width: 10px;
+            height: 10px;
+            border: 2px solid var(--primary-orange);
+            border-radius: 50%;
+        }
+        .custom-ul ul {
+            list-style: none;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        .custom-ol {
+            list-style: none;
+            counter-reset: ol-counter;
+            padding-left: 0;
+        }
+        .custom-ol li {
+            counter-increment: ol-counter;
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+        }
+        .custom-ol li::before {
+            content: counter(ol-counter, decimal-leading-zero) ".";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--primary-orange);
+            font-weight: 500;
+        }
+        .custom-ol ul {
+            list-style: none;
+            padding-left: 20px;
+            margin-top: 10px;
+            counter-reset: sub-ol-counter;
+        }
+        .custom-ol ul li::before {
+            counter-increment: sub-ol-counter;
+            content: counter(sub-ol-counter, lower-alpha) ".";
+        }
+
+        /* Form elements input panels styling */
+        .form-wrap-box {
+            background-color: var(--light-bg);
+            padding: 30px;
+            border-radius: 4px;
+        }
+        .fe-input {
+            width: 100%;
+            padding: 10px 18px;
+            font-size: 13px;
+            color: #777777;
+            background: #ffffff;
+            border: 1px solid #eeeeee;
+            border-radius: 0px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        .fe-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(99, 91, 255, 0.1);
+        }
+        .fe-input-icon-wrap {
+            position: relative;
+            width: 100%;
+        }
+        .fe-input-icon-wrap i {
+            position: absolute;
+            left: 18px;
+            top: 15px;
+            font-size: 13px;
+            color: #999999;
+        }
+        .fe-input-icon-wrap .fe-input {
+            padding-left: 45px;
+        }
+
+        /* Switches, Checkboxes, and Radios components */
+        .switch-container, .checkbox-container, .radio-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #777777;
+        }
+        
+        /* Custom Switch */
+        .ui-switch {
+            position: relative;
+            display: inline-block;
+            width: 38px;
+            height: 20px;
+        }
+        .ui-switch input { opacity: 0; width: 0; height: 0; }
+        .switch-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #f1f1f6;
+            transition: .4s;
+            border-radius: 20px;
+        }
+        .switch-slider::before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        input:checked + .switch-slider.prim { background-color: var(--primary-orange); }
+        input:checked + .switch-slider.conf { background-color: var(--success-teal); }
+        input:checked + .switch-slider::before { transform: translateX(18px); }
+
+        /* Custom Checkbox */
+        .ui-checkbox {
+            position: relative;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            background-color: #f1f1f6;
+            border: 1px solid #e0e0e6;
+            border-radius: 2px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .ui-checkbox.checked::after {
+            content: '\2713';
+            position: absolute;
+            font-size: 11px;
+            color: white;
+            top: -2px;
+            left: 2px;
+            font-weight: bold;
+        }
+        .ui-checkbox.checked.prim { background-color: #ff6f81; border-color: #ff6f81; }
+        .ui-checkbox.checked.conf { background-color: var(--success-teal); border-color: var(--success-teal); }
+        .ui-checkbox.disabled { background-color: #f1f1f6; border-color: #e0e0e6; opacity: 0.6; cursor: not-allowed; }
+
+        /* Custom Form Select dropdown */
+        .fe-select {
+            width: 100%;
+            background-color: #f9f9ff;
+            border: 1px solid #eeeeee;
+            padding: 10px 15px;
+            font-size: 13px;
+            color: #777777;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23999' d='M2 0L0 2h4zm0 5L0 3h4z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 8px 10px;
+        }
+
+        /* Custom Radios */
+        .ui-radio {
+            position: relative;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            background-color: #f1f1f6;
+            border: 1px solid #e0e0e6;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .ui-radio.checked::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+        }
+        .ui-radio.checked.prim::after { background-color: #ff6f81; }
+        .ui-radio.checked.conf::after { background-color: #11293d; }
+        .ui-radio.disabled { background-color: #f1f1f6; border-color: #e0e0e6; opacity: 0.4; cursor: not-allowed; }
+
+        /* Footer Element styling */
+        footer {
+            background-color: var(--dark-bg);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        footer .nav-link {
+            padding: 0;
+            font-weight: 500;
+        }
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+        .social-icons a:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid px-md-5">
+            <a class="navbar-brand" href="#">
+                <i class="fa-solid fa-chart-simple"></i> Startup
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+    <ul class="navbar-nav align-items-center">
+        <!-- 1. Home -->
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        
+        <!-- 2. Services -->
+        <li class="nav-item"><a class="nav-link" href="service.html">Services</a></li>
+        
+        <!-- 3. Portfolio (P periya eluthil ulla file name matching: Portfolio.html) -->
+        <li class="nav-item"><a class="nav-link" href="Portfolio.html">Portfolio</a></li>
+        
+        <!-- 4. Pages Dropdown (Ingu href="#" endru maatra vendum, appodhu thaan dropdown matume velaiseiyum) -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Pages</a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="portfolio_details.html">Portfolio details</a></li>
+                <li><a class="dropdown-item" href="about.html">About</a></li>
+                <li><a class="dropdown-item" href="elements.html">Elements</a></li>
+            </ul>
+        </li>
+        
+        <!-- 5. Blog Dropdown -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Blog</a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+                <li><a class="dropdown-item" href="single-blog.html">Single-blog</a></li>
+            </ul>
+        </li>
+        
+        <!-- 6. Contact (Inge href="#"-ku badhilaaga contact.html endru maatriyullem) -->
+        <li class="nav-item"><a class="nav-link me-4" href="contact.html">Contact</a></li>
+        
+        <!-- 7. Say Hello Button -->
+        <li class="nav-item"><a class="btn btn-say-hello" href="contact.html">Say Hello</a></li>
+    </ul>
+</div>
+    </nav>
+
+    <section class="hero-banner">
+        <div class="container" data-aos="fade-up" data-aos-duration="1000">
+            <h1>Elements</h1>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container px-md-5">
+            <h3 class="section-title" data-aos="fade-right">Text Sample</h3>
+            <div class="row" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-12 text-secondary">
+                    <p style="line-height: 1.8; text-align: justify;">
+                        Every digital content manager has <span class="txt-bold">Bold</span> intentions when launching that <span class="txt-italic">Italic</span> interest project dashboard component, or portfolio update showcase to state their core design capabilities. Many have clear strategies and aim to "wow" the<span class="txt-superscript">Superscript</span> dynamic workspace market audience, or system developers with their rich UI frameworks. But once you secure the<span class="txt-subscript">Subscript</span> "in the matrix flow" setup (no trivial milestone), how do you shift forward from a <span class="txt-strike">Strike</span> transition sequence of mockup components into a refined architecture using the <span class="txt-underline">"Underline"</span> marked clean components inside a production ecosystem, to a solid production-ready deployment model setup? You need to implement beautifully engineered user interface layouts and optimize your rendering logic. Relying on an enterprise grid matrix framework like Bootstrap, Inc. to partner with is definitely an ideal layout methodology to guarantee a spectacular customer engagement architecture, but to facilitate your standard interface deployment flow, here are 4 clean procedures to implement for exceptional UI elements production outcomes:
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container px-md-5">
+            <h3 class="section-title" data-aos="fade-right">Sample Buttons</h3>
+            
+            <div class="btn-matrix-wrapper" data-aos="fade-up">
+                <div class="btn-matrix">
+                    <a class="ebtn def">Default</a>
+                    <a class="ebtn prim">Primary</a>
+                    <a class="ebtn succ">Success</a>
+                    <a class="ebtn inf">Info</a>
+                    <a class="ebtn warn">Warning</a>
+                    <a class="ebtn dang">Danger</a>
+                    <a class="ebtn lnk">Link</a>
+                    <a class="ebtn dis">Disable</a>
+                </div>
+
+                <div class="btn-matrix">
+                    <a class="ebtn def">Default</a>
+                    <a class="ebtn out prim">Primary</a>
+                    <a class="ebtn out succ">Success</a>
+                    <a class="ebtn out inf">Info</a>
+                    <a class="ebtn out warn">Warning</a>
+                    <a class="ebtn out dang">Danger</a>
+                    <a class="ebtn lnk">Link</a>
+                    <a class="ebtn dis">Disable</a>
+                </div>
+
+                <div class="btn-matrix">
+                    <a class="ebtn def radius-sm">Default</a>
+                    <a class="ebtn prim radius-sm">Primary</a>
+                    <a class="ebtn succ radius-sm">Success</a>
+                    <a class="ebtn inf radius-sm">Info</a>
+                    <a class="ebtn warn radius-sm">Warning</a>
+                    <a class="ebtn dang radius-sm">Danger</a>
+                    <a class="ebtn lnk">Link</a>
+                    <a class="ebtn dis radius-sm">Disable</a>
+                </div>
+
+                <div class="btn-matrix">
+                    <a class="ebtn def radius-sm">Default</a>
+                    <a class="ebtn out prim radius-sm">Primary</a>
+                    <a class="ebtn out succ radius-sm">Success</a>
+                    <a class="ebtn out inf radius-sm">Info</a>
+                    <a class="ebtn out warn radius-sm">Warning</a>
+                    <a class="ebtn out dang radius-sm">Danger</a>
+                    <a class="ebtn lnk">Link</a>
+                    <a class="ebtn dis radius-sm">Disable</a>
+                </div>
+
+                <div class="btn-matrix">
+                    <a class="ebtn def radius-lg">Default</a>
+                    <a class="ebtn prim radius-lg">Primary</a>
+                    <a class="ebtn succ radius-lg">Success</a>
+                    <a class="ebtn inf radius-lg">Info</a>
+                    <a class="ebtn warn radius-lg">Warning</a>
+                    <a class="ebtn dang radius-lg">Danger</a>
+                    <a class="ebtn lnk">Link</a>
+                    <a class="ebtn dis radius-lg">Disable</a>
+                </div>
+
+                <div class="btn-matrix">
+                    <a class="ebtn def radius-lg">Default</a>
+                    <a class="ebtn out prim radius-lg">Primary</a>
+                    <a class="ebtn out succ radius-lg">Success</a>
+                    <a class="ebtn out inf radius-lg">Info</a>
+                    <a class="ebtn out warn radius-lg">Warning</a>
+                    <a class="ebtn out dang radius-lg">Danger</a>
+                    <a class="ebtn lnk">Link</a>
+                    <a class="ebtn dis radius-lg">Disable</a>
+                </div>
+
+                <div class="btn-matrix">
+                    <a class="ebtn def radius-md">Default</a>
+                    <a class="ebtn prim radius-md">Primary</a>
+                    <a class="ebtn succ radius-md">Success</a>
+                    <a class="ebtn inf radius-md">Info</a>
+                    <a class="ebtn warn radius-md">Warning</a>
+                    <a class="ebtn dang radius-md">Danger</a>
+                </div>
+
+                <div class="btn-matrix">
+                    <a class="ebtn def radius-md">Default</a>
+                    <a class="ebtn out prim radius-md">Primary</a>
+                    <a class="ebtn out succ radius-md">Success</a>
+                    <a class="ebtn out inf radius-md">Info</a>
+                    <a class="ebtn out warn radius-md">Warning</a>
+                    <a class="ebtn out dang radius-md">Danger</a>
+                </div>
+            </div>
+
+            <div class="row mt-5" data-aos="fade-up">
+                <div class="col-12">
+                    <div class="size-row mb-3">
+                        <a class="ebtn prim xl">Extra Large</a>
+                        <a class="ebtn succ lg">Large</a>
+                        <a class="ebtn prim md">Default</a>
+                        <a class="ebtn succ md">Medium</a>
+                        <a class="ebtn prim sm">Small</a>
+                    </div>
+                    <div class="size-row">
+                        <a class="ebtn out prim xl">Extra Large</a>
+                        <a class="ebtn out succ lg">Large</a>
+                        <a class="ebtn out prim md">Default</a>
+                        <a class="ebtn out succ md">Medium</a>
+                        <a class="ebtn out prim sm">Small</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container px-md-5">
+            
+            <div class="row mb-5" data-aos="fade-up">
+                <div class="col-12">
+                    <h3 class="section-title mb-3">Left Aligned</h3>
+                    <div class="clearfix">
+                        <img src="images/d.jpg" alt="Left Component Graphic" class="align-img float-start me-4 mb-3">
+                        <p class="text-secondary" style="line-height: 1.7;">
+                            Recently, international standard corporate frameworks transitioned application structures into cloud ecosystems by making it highly optimal to transfer processes through low latency cloud pathways. As a result of this upgrade, most of the modular component networks such as Party Gaming and PlayTech migrated architectural databases to microservice configurations. Overnight, older server clusters found themselves being replaced by responsive serverless functions. But, after a short period, the modernized cloud infrastructure industry came up with standard automated routines and containerized deployments started taking root. These began to function under a unified operational umbrella, and by doing that, rendered cloud asset deployment rapid and seamless. A fundamental part of this was implementing continuous delivery workflows that would automate testing phases and trigger instant integration tasks. Listed in this module are the containerized standard frameworks that support developers worldwide who launch products on global infrastructure environments.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row pt-4" data-aos="fade-up">
+                <div class="col-12">
+                    <h3 class="section-title text-end mb-3">Right Aligned</h3>
+                    <div class="clearfix">
+                        <img src="images/d.jpg" alt="Right Component Graphic" class="align-img float-end ms-4 mb-3">
+                        <p class="text-secondary" style="line-height: 1.7; text-align: justify;">
+                            Over time, even the most robust, memory intensive digital dashboard architecture can begin to encounter bottleneck latency if systematic optimizations are not consistently applied. The core reason behind this performance decay has less to do with modern computer chips or computing hardware power and more to do with the code architecture or modular bundle weight we serve to the web client. As you know, daily unoptimized code loops running in web browsers from processing media files to rendering deep tracking graphs can make user experiences sluggish. To completely protect applications from this, you need to understand the underlying parameters why component cycles run slow and configure automated compilation tasks to keep codebases streamlined. You can seamlessly achieve this through systematic bundle analysis and assets minification. Before we explore the full spectrum of developer tools that could be measuring your system performance metrics, let's explore a brief roadmap on baseline script symptoms.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container px-md-5">
+            
+            <h3 class="section-title" data-aos="fade-right">Definition</h3>
+            <div class="row def-box mb-4" data-aos="fade-up">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4>Definition 01</h4>
+                    <p class="text-secondary">Recently, international standard corporate frameworks transitioned application structures into cloud ecosystems by making it highly optimal to transfer processes through low latency cloud pathways. As a result of this upgrade, most of the modular component networks.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4>Definition 02</h4>
+                    <p class="text-secondary">Recently, international standard corporate frameworks transitioned application structures into cloud ecosystems by making it highly optimal to transfer processes through low latency cloud pathways. As a result of this upgrade, most of the modular component networks.</p>
+                </div>
+                <div class="col-md-4">
+                    <h4>Definition 03</h4>
+                    <p class="text-secondary">Recently, international standard corporate frameworks transitioned application structures into cloud ecosystems by making it highly optimal to transfer processes through low latency cloud pathways. As a result of this upgrade, most of the modular component networks.</p>
+                </div>
+            </div>
+
+            <div class="row" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="col-12">
+                    <h3 class="section-title mt-5 mb-2">Block Quotes</h3>
+                    <div class="custom-blockquote">
+                        "Recently, international standard corporate frameworks transitioned application structures into cloud ecosystems by making it highly optimal to transfer processes through low latency cloud pathways. As a result of this upgrade, most of the modular component networks such as Party Gaming and PlayTech migrated architectural databases to microservice configurations. Overnight, older server clusters found themselves being replaced by responsive serverless functions. But, after a short period, the modernized cloud infrastructure industry came up with standard automated routines and containerized deployments started taking root. These began to function under a unified operational umbrella, and by doing that, rendered cloud asset deployment rapid and seamless. A fundamental part of this was implementing continuous delivery workflows that would automate testing phases and trigger instant integration tasks. Listed in this module are the containerized standard frameworks."
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container px-md-5">
+            <h3 class="section-title" data-aos="fade-right">Table</h3>
+            
+            <div class="table-responsive" data-aos="fade-up">
+                <table class="table custom-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 8%;">#</th>
+                            <th style="width: 32%;">Countries</th>
+                            <th style="width: 25%;">Visits</th>
+                            <th style="width: 35%;">Percentages</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01</td>
+                            <td><img src="images/f1.jpg" alt="Canada Flag" class="flag-icon"> Canada</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 80%; background-color: #635bff;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>02</td>
+                            <td><img src="images/f2.jpg" alt="USA Flag" class="flag-icon"> USA</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 35%; background-color: #e85a71;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>03</td>
+                            <td><img src="images/f3.jpg" alt="UK Flag" class="flag-icon"> UK</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 60%; background-color: #ff9f43;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>04</td>
+                            <td><img src="images/f4.jpg" alt="Germany Flag" class="flag-icon"> Germany</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 65%; background-color: #1dd1a1;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>05</td>
+                            <td><img src="images/f5.jpg" alt="Australia Flag" class="flag-icon"> Australia</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 45%; background-color: #1dd1a1;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>06</td>
+                            <td><img src="images/f6.jpg" alt="China Flag" class="flag-icon"> China</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 72%; background-color: #635bff;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>07</td>
+                            <td><img src="images/f7.jpg" alt="Bangladesh Flag" class="flag-icon"> Bangladesh</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 30%; background-color: #a55eea;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>08</td>
+                            <td><img src="images/f8.jpg" alt="Belgium Flag" class="flag-icon"> Belgium</td>
+                            <td class="fw-medium">645032</td>
+                            <td>
+                                <div class="progress-bar-custom">
+                                    <div class="progress-bar-fill" style="width: 64%; background-color: #ff6b6b;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container px-md-5">
+            <h3 class="section-title" data-aos="fade-right">Image Gallery</h3>
+            
+            <div class="gallery-grid" data-aos="fade-up" data-aos-duration="1200">
+                <div class="gallery-item g-span-2"><img src="images/g1.jpg" alt="Gallery Element 1"></div>
+                <div class="gallery-item g-span-2"><img src="images/g2.jpg" alt="Gallery Element 2"></div>
+                <div class="gallery-item g-span-2"><img src="images/g3.jpg" alt="Gallery Element 3"></div>
+                <div class="gallery-item g-span-3"><img src="images/g4.jpg" alt="Gallery Element 4"></div>
+                <div class="gallery-item g-span-3"><img src="images/g5.jpg" alt="Gallery Element 5"></div>
+                <div class="gallery-item g-span-2"><img src="images/g6.jpg" alt="Gallery Element 6"></div>
+                <div class="gallery-item g-span-2"><img src="images/d.jpg" alt="Gallery Element 7"></div>
+                <div class="gallery-item g-span-2"><img src="images/g8.jpg" alt="Gallery Element 8"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container px-md-5">
+            <div class="row">
+                
+                <div class="col-md-4 mb-5 mb-md-0" data-aos="fade-right">
+                    <h3 class="section-title">Image Gallery</h3> 
+                    <div class="header-spec-list">
+                        <h1>This is header 01</h1>
+                        <h2>This is header 02</h2>
+                        <h3>This is header 03</h3>
+                        <h4>This is header 04</h4>
+                        <h5>This is header 01</h5>
+                        <h6>This is header 01</h6>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="section-title">Unordered List</h3>
+                    <ul class="custom-ul text-secondary">
+                        <li>Fta Keys</li>
+                        <li>For Women Only Your Computer Usage</li>
+                        <li>Facts Why Inkjet Printing Is Very Appealing
+                            <ul>
+                                <li>Addiction When Gambling Becomes
+                                    <ul>
+                                        <li>Protective Preventative Maintenance</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>Dealing With Technical Support 10 Useful Tips</li>
+                        <li>Make Myspace Your Best Designed Space</li>
+                        <li>Cleaning And Organizing Your Computer</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4" data-aos="fade-left" data-aos-delay="200">
+                    <h3 class="section-title">Ordered List</h3>
+                    <ol class="custom-ol text-secondary">
+                        <li>Fta Keys</li>
+                        <li>For Women Only Your Computer Usage</li>
+                        <li>Facts Why Inkjet Printing Is Very Appealing
+                            <ol>
+                                <li>Addiction When Gambling Becomes
+                                    <ol>
+                                        <li>Protective Preventative Maintenance</li>
+                                    </ol>
+                                </li>
+                            </ol>
+                        </li>
+                        <li>Dealing With Technical Support 10 Useful Tips</li>
+                        <li>Make Myspace Your Best Designed Space</li>
+                        <li>Cleaning And Organizing Your Computer</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-white border-top">
+        <div class="container px-md-5">
+            <div class="row">
+                
+                <div class="col-lg-8 mb-5 mb-lg-0" data-aos="fade-right">
+                    <h3 class="section-title">Form Element</h3>
+                    <form class="form-wrap-box row g-0">
+                        <div class="col-12">
+                            <input type="text" class="fe-input" placeholder="First Name">
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="fe-input" placeholder="Last Name">
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="fe-input" placeholder="Last Name">
+                        </div>
+                        <div class="col-12">
+                            <input type="email" class="fe-input" placeholder="Email address">
+                        </div>
+                        <div class="col-12">
+                            <div class="fe-input-icon-wrap">
+                                <i class="fa-solid fa-thumbtack"></i>
+                                <input type="text" class="fe-input" placeholder="Address">
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="fe-input-icon-wrap">
+                                <i class="fa-solid fa-plane"></i>
+                                <select class="fe-select fe-input">
+                                    <option>City</option>
+                                    <option>New York</option>
+                                    <option>London</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="fe-input-icon-wrap">
+                                <i class="fa-solid fa-globe"></i>
+                                <select class="fe-select fe-input">
+                                    <option>Country</option>
+                                    <option>Canada</option>
+                                    <option>United Kingdom</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <textarea class="fe-input" rows="4" placeholder="Message"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="fe-input" placeholder="Primary color">
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="fe-input" placeholder="Accent color">
+                        </div>
+                        <div class="col-12">
+                            <input type="text" class="fe-input mb-0" placeholder="Secondary color">
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-lg-4" data-aos="fade-left" data-aos-delay="150">
+                    
+                    <div class="mb-5 shadow-sm p-4 border rounded">
+                        <h4 class="section-title mb-4" style="font-size: 16px;">Switches</h4>
+                        <div class="switch-container">
+                            <span>01. Sample Switch</span>
+                            <label class="ui-switch">
+                                <input type="checkbox">
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+                        <div class="switch-container">
+                            <span>02. Primary Color Switch</span>
+                            <label class="ui-switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider prim"></span>
+                            </label>
+                        </div>
+                        <div class="switch-container mb-0">
+                            <span>03. Confirm Color Switch</span>
+                            <label class="ui-switch">
+                                <input type="checkbox" checked>
+                                <span class="switch-slider conf"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-5 shadow-sm p-4 border rounded">
+                        <h4 class="section-title mb-4" style="font-size: 16px;">Selectboxes</h4>
+                        <select class="fe-select bg-white">
+                            <option>English</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-5 shadow-sm p-4 border rounded">
+                        <h4 class="section-title mb-4" style="font-size: 16px;">Checkboxes</h4>
+                        <div class="checkbox-container">
+                            <span>01. Sample Checkbox</span>
+                            <span class="ui-checkbox"></span>
+                        </div>
+                        <div class="checkbox-container">
+                            <span>02. Primary Color Checkbox</span>
+                            <span class="ui-checkbox checked prim"></span>
+                        </div>
+                        <div class="checkbox-container">
+                            <span>03. Confirm Color Checkbox</span>
+                            <span class="ui-checkbox"></span>
+                        </div>
+                        <div class="checkbox-container">
+                            <span>04. Disabled Checkbox</span>
+                            <span class="ui-checkbox disabled"></span>
+                        </div>
+                        <div class="checkbox-container mb-0">
+                            <span>05. Disabled Checkbox active</span>
+                            <span class="ui-checkbox disabled checked text-muted" style="border: 1px solid #ccc; background: #fafafa; display:inline-flex; align-items:center; justify-content:center; font-size:10px;">&#2713;</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-0 shadow-sm p-4 border rounded">
+                        <h4 class="section-title mb-4" style="font-size: 16px;">Radios</h4>
+                        <div class="radio-container">
+                            <span>01. Sample radio</span>
+                            <span class="ui-radio"></span>
+                        </div>
+                        <div class="radio-container">
+                            <span>02. Primary Color radio</span>
+                            <span class="ui-radio checked prim"></span>
+                        </div>
+                        <div class="radio-container">
+                            <span>03. Confirm Color radio</span>
+                            <span class="ui-radio checked conf"></span>
+                        </div>
+                        <div class="radio-container">
+                            <span>04. Disabled radio</span>
+                            <span class="ui-radio disabled"></span>
+                        </div>
+                        <div class="radio-container mb-0">
+                            <span>05. Disabled radio active</span>
+                            <span class="ui-radio disabled" style="background: #eaeaea; border-color: #d1d1d1; display:inline-flex; align-items:center; justify-content:center;"><span style="width:6px; height:6px; border-radius:50%; background:#999;"></span></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container px-md-5">
+            <div class="row align-items-center pb-5 border-bottom border-secondary border-opacity-25">
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <a class="navbar-brand text-white" href="#">
+                        <i class="fa-solid fa-chart-simple"></i> Startup
+                    </a>
+                </div>
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <ul class="nav justify-content-md-center gap-4">
+                        <li class="nav-item"><a class="nav-link text-white" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="service.html">Services</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="portfolio.html">Portfolio</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="pages.html">Pages</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="blog.html">Blog</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-md-end social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-google-plus-g"></i></a>
+                </div>
+            </div>
+            <div class="row pt-4">
+                <div class="col-12 text-center">
+                    <p class="small text-secondary mb-0">
+                        Copyright &copy;2026 All rights reserved | This template is made with <i class="fa-regular fa-heart text-primary"></i> by <a href="#" class="text-decoration-none text-primary">Colorlib</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Start AOS runtime animation loops
+        AOS.init({
+            once: true,
+            duration: 800,
+            easing: 'ease-out-cubic'
+        });
+    </script>
+</body>
+</html>
